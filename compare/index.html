@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111614">
+<title>砺行山峰 · 三景盲选</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--sun:#f2cb86;--ink:#f2f0e8;--soft:#acb4ac;--line:#343b36;--deep:#111614;--serif:STSong,SimSun,"Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:var(--ink);font:15px/1.55 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5em;line-height:1.3;padding:9px;border-radius:5px;transition:background .16s,color .16s;white-space:nowrap}
+button:focus-visible,a:focus-visible{outline:2px solid #ffc766;outline-offset:3px}
+button:disabled{opacity:.35;cursor:default}
+button:hover:enabled{background:#ffffff0e}
+svg{flex-shrink:0;width:18px;height:18px;fill:none;stroke:currentcolor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+header{border-bottom:1px solid var(--line);background:#151b18}
+.top{max-width:1640px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3.5vw,64px);gap:14px;min-height:68px}
+.brand{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.brand svg{color:var(--sun);width:43px;height:32px;stroke-width:1.4}
+h1{font:600 22px/1.3 var(--serif);margin:0;letter-spacing:.1em}
+.brand span{font-size:13px;color:var(--soft);padding-left:14px;border-left:1px solid #414a40;letter-spacing:.12em}
+nav{display:flex;gap:clamp(12px,2vw,34px)}
+nav button{position:relative;background:none!important;height:68px;padding:0 5px;gap:.65em;color:var(--soft);border-radius:0;letter-spacing:.05em}
+nav button:hover,nav [aria-pressed=true]{color:var(--sun)}
+nav [aria-pressed=true]:after{position:absolute;content:'';bottom:-1px;left:0;right:0;height:2px;background:var(--sun)}
+nav i{width:6px;height:6px;border-radius:50%;display:none;background:var(--sun)}
+nav .voted i{display:block}
+.num{font-family:Georgia,serif;letter-spacing:.05em;font-variant-numeric:tabular-nums}
+nav .num{font-size:13px;opacity:.75}
+.outline{border:1px solid #4e564f;font-size:14px;padding:9px 15px}
+#result{color:var(--sun);border-color:#796747}
+main{width:min(93%,1450px,calc((100svh - 225px)*1.99));min-width:min(93%,790px);margin:0 auto;padding:clamp(15px,2.65vh,32px) 0 16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.toolbar{margin-bottom:14px;min-height:38px}
+h2{font:600 23px/1.45 var(--serif);letter-spacing:.08em;margin:0}
+.title{display:flex;gap:18px;align-items:baseline}
+#hint{color:var(--soft);font-size:14px}
+.tools{display:flex;align-items:center;gap:8px}
+#layout[aria-pressed=true]{color:var(--sun);border-color:#917447}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 23.2%;gap:clamp(12px,1.5vw,23px)}
+#single,.window{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;user-select:none;touch-action:pan-y;cursor:zoom-in;background:#202722;border-radius:4px}
+#single.zoomed,.window.zoomed{cursor:grab;touch-action:none}
+#single.drag,.window.drag{cursor:grabbing}
+.photo{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;transform-origin:50% 50%;-webkit-user-drag:none}
+.tag{position:absolute;top:15px;left:15px;background:rgba(13,19,15,.8);border:1px solid #ffffff30;border-radius:4px;font:16px/1.4 Georgia;padding:4px 10px;letter-spacing:.07em;pointer-events:none}
+#rail{display:grid;gap:clamp(9px,1vw,15px);grid-template-rows:repeat(3,minmax(0,1fr));grid-template-columns:1fr;min-height:0;height:100%}
+.choice{position:relative;min-height:0;min-width:0;padding:0;overflow:hidden;border-radius:4px;align-items:stretch;width:100%;height:100%}
+.choice .window{aspect-ratio:auto;position:absolute;inset:0;cursor:pointer}
+.choice .tag{top:10px;left:10px;font-size:15px;padding:3px 8px}
+.choice[aria-pressed=true]:after{content:'';position:absolute;inset:0;border:2px solid var(--sun);border-radius:4px;pointer-events:none}
+.choice[aria-pressed=true] .tag{color:#282114;background:var(--sun);border-color:var(--sun)}
+.mark{background:var(--sun);color:#221e14;display:flex;align-items:center;justify-content:center;position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;pointer-events:none}
+.compare{display:block}
+main:has(.compare){width:min(95%,1750px)}
+.compare #rail{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr;height:auto}
+.compare .choice{aspect-ratio:3/2}
+.compare .window{cursor:crosshair}
+.foot{margin-top:14px}
+.zoom{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;padding:1px 3px;gap:0}
+.zoom button{min-width:37px;height:36px}
+#reset{min-width:55px;font-size:14px;color:var(--soft)}
+.actions{display:flex;align-items:center;gap:12px}
+#pick{font-weight:600;background:var(--sun);color:#201e16;min-width:150px;padding:11px 19px}
+#pick:hover{background:#ffdea4}
+#pick[aria-pressed=true]{background:#28342a;color:var(--sun);box-shadow:inset 0 0 0 1px #89774a}
+#next{font-size:14px}
+.under{font-size:13px;color:var(--soft);margin-top:14px}
+#progress{white-space:nowrap;font-variant-numeric:tabular-nums;color:#d7d9ce}
+.under div{display:flex;align-items:center;gap:14px}
+a{color:var(--sun);text-underline-offset:3px}
+#about{color:var(--soft);text-decoration:underline;text-decoration-color:#657568;text-underline-offset:4px;padding:4px}
+dialog{position:relative;border:1px solid #455146;background:#1a211d;color:var(--ink);border-radius:12px;width:min(560px,94%);padding:26px;max-height:90svh}
+dialog::backdrop{background:#030504ba;backdrop-filter:blur(7px)}
+dialog h2{font-size:23px}
+dialog p{color:#cbd0c8;font-size:14px}
+dialog button.close{position:absolute;right:12px;top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:18px 0}
+td,th{text-align:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+th{color:var(--soft);font-weight:400}
+th:first-child{text-align:left}
+td.chosen{color:var(--sun);background:#f3c87512}
+dialog .actions{justify-content:flex-end}
+#legend p{margin:10px 0}
+#legend b{color:var(--ink)}
+@media(max-width:1020px){.brand span{display:none}.top{padding:0 20px}nav{gap:11px}.title{gap:9px}#hint{font-size:13px}.under div{gap:7px}}
+@media(max-width:840px){
+.top{flex-wrap:wrap;gap:0;padding:10px 4% 0}.brand span{display:block}.brand{gap:8px}
+nav{order:3;width:100%;justify-content:space-around;gap:0}nav button{height:48px;flex:1}
+h1{font-size:21px}h2{font-size:20px}
+main{width:94%;min-width:0;padding-top:16px}
+.stage{display:block}#rail,.compare #rail{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr;height:auto;gap:10px}
+.stage:not(.compare) #rail{margin-top:10px}
+.choice{aspect-ratio:3/2}
+.under{align-items:flex-start}
+.title{display:block}#hint{display:block;margin-top:1px}.toolbar{margin-bottom:11px}
+.foot{gap:4px}.zoom button{padding:7px}
+.actions{gap:6px}.compare #rail{display:flex;flex-direction:column}.compare .choice{height:auto;width:100%}
+.under span{font-size:12px}
+}
+@media(max-width:560px){
+.brand span{display:none}.brand svg{width:32px}h1{font-size:19px}
+nav button{height:44px;font-size:14px;gap:.32em}
+.outline{padding:8px 10px;font-size:13px}
+#hint{font-size:12px}
+.tag,.choice .tag{font-size:13px;left:6px;top:6px;padding:2px 6px}
+.mark{right:6px;top:6px;width:21px;height:21px}
+.zoom button{min-width:29px;padding:4px;height:32px}#reset{min-width:41px;font-size:12px}
+#pick{padding:10px 8px;font-size:13px;min-width:0}#next{font-size:13px;gap:1px;padding:7px 3px}.under{flex-wrap:wrap;gap:6px}
+.under div{width:100%;justify-content:space-between}
+dialog{padding:20px 14px}td,th{font-size:13px}
+}
+@media(min-width:841px){main{width:min(93%,1450px,calc((100svh - 258px)*1.99))}}
+@media(min-width:500px) and (max-width:840px) and (max-height:760px){
+  main{padding:8px 0}.toolbar{margin-bottom:7px}.title{display:flex}
+  .top{padding-top:6px}nav button{height:42px}.foot,.under{margin-top:8px}
+  .under{align-items:center}.under div{width:auto;gap:9px}.under span{font-size:12px}
+}
+@media(max-width:365px){#next svg,#pick svg,.num.no{display:none}.tools svg{display:none}}
+</style></head>
+<body>
+<header><div class="top">
+<div class="brand"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M2 27 16 9l5 6L30 3l16 24H2m9 0 10-12 6 7 7-7 9 12M12 14l5 2 2-3m6-3 5 3 3-5"/></svg><h1>砺行山峰</h1><span>三景盲选</span></div>
+<nav aria-label="切换场景"></nav>
+<button id="result" class="outline">揭晓方案</button>
+</div></header>
+<main>
+<div class="row toolbar"><div class="title"><h2 id="scene"></h2><span id="hint"></span></div><div class="tools"><button id="layout" class="outline" aria-pressed="false">三图对照</button></div></div>
+<section aria-label="同机位样片" class="stage">
+<div id="single" tabindex="0"><img class="photo" alt=""><span class="tag"></span></div>
+<div id="rail" aria-label="选择样片"></div>
+</section>
+<div class="row foot"><div class="zoom"><button id="minus" aria-label="缩小"></button><button id="reset" title="恢复全图">100%</button><button id="plus" aria-label="放大"></button></div>
+<div class="actions"><button id="pick"></button><button id="next"></button></div>
+</div>
+<div class="row under"><span id="guide">点图放大，拖动查看细节。切换样片会保留放大位置。</span><div><span id="progress" aria-live="polite"></span><button id="about">样片说明</button></div></div>
+</main>
+<dialog id="info" aria-labelledby="ititle">
+<button class="close" aria-label="关闭"></button><h2 id="ititle">样片说明</h2>
+<p>三处局部场景均为独立搭建的 Blender 静帧。每组使用相同的地形、机位、日光、曝光和素材库，三种方法分别安排近景的树木、碎石和草花。编号在每组中重新排列。</p>
+<p>点缩略图或按 1、2、3 切换。点大图或按加减键缩放，拖动查看同一位置。点百分比恢复全图。选中后可以改选，再点一次可以取消。</p>
+<p>每一票选你觉得最真实的一张。选择只保存在当前浏览器里。揭晓后可以复制结果发回聊天。</p>
+<p>Blender 5.2.3 · Cycles · 1500 × 1000 像素<br>这是画面对照，无法据此判断实时网页的帧率。</p>
+<p>欧洲赤松由 <a href="https://vinish.dev/free-3d-models/conifers" target="_blank" rel="noopener">vinish.dev</a> 制作，采用 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 许可，已调整尺度、位置与材质。松苗、蕨和地表纹理来自 <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven</a>，采用 CC0 许可。</p>
+</dialog>
+<dialog id="answers" aria-labelledby="atitle">
+<button class="close" aria-label="关闭"></button><h2 id="atitle">方案对照</h2>
+<p id="summary"></p><table><thead><tr><th>场景</th><th>01</th><th>02</th><th>03</th></tr></thead><tbody></tbody></table>
+<div id="legend">
+<p><b>自主制作</b>　自行设定主石、树丛与草花落点，围绕落点成簇布置。</p>
+<p><b>按流程制作</b>　用 Blender Environment Kits 的几何节点，按坡度、间距、高度和区域分层散布，结合 3D Review 检查。</p>
+<p><b>混合制作</b>　用同一工具散布细石和底草，单独安排主石、林窗、花丛及水边石群。</p>
+</div>
+<div class="actions"><button id="copy" class="outline">复制选择</button><button id="back" class="outline">返回看图</button></div>
+<textarea id="manual" hidden readonly aria-label="选择结果" style="width:100%;height:80px;margin-top:12px"></textarea>
+</dialog>
+<script>
+const $=id=>document.getElementById(id)
+const q=selector=>document.querySelector(selector)
+const fields=[['松林斜阳','看树根接地和林间光斑'],['崖脚碎石','看岩层、石块大小和堆积'],['山涧浅滩','看浅水、倒影和岸边过渡']]
+const sequence=[[2,0,1],[1,2,0],[0,1,2]], keyNames=['自主','按流程','混合']
+const labels=['01','02','03']
+const key='lixing:fieldtest:v1'
+const paths={
+  grid:'M3 4h4v16H3z M10 4h4v16h-4z M17 4h4v16h-4z',
+  one:'M3 4h18v16H3z M3 16l5-6 5 5 3-3 5 5',
+  pick:'M12 20l-7.6-7.5A5.3 5.3 0 0 1 12 5a5.3 5.3 0 0 1 7.6 7.5Z',
+  check:'M4 12l5.5 5.5L20 6', close:'M5 5l14 14M19 5 5 19', next:'M4 12h16m-7-7 7 7-7 7',
+  plus:'M4 12h16M12 4v16',minus:'M4 12h16'
+}
+function icon(name){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[name]+'"/></svg>'}
+let group=0, active=0, split=false, zoom=1, px=0, py=0
+let picks=[-1,-1,-1], tabs=[], choices=[]
+try{
+ const saved=JSON.parse(localStorage.getItem(key))
+ if(Array.isArray(saved)&&saved.length===3&&saved.every(x=>[-1,0,1,2].includes(x)))picks=saved
+}catch{}
+const file=(g,i)=>'views/'+(g+1)+'-'+(i+1)+'.jpg'
+const clamp=(x,b)=>Math.max(-b,Math.min(b,x))
+function refreshZoom(){
+ const lim=(zoom-1)/2
+ px=clamp(px,lim);py=clamp(py,lim)
+ for(const el of [$('single'),...document.querySelectorAll('.window')]){
+    const enabled=split?el!==$('single'):el===$('single')
+    el.classList.toggle('zoomed',enabled&&zoom>1)
+    el.querySelector('img').style.transform=enabled?'translate('+100*px+'%,'+100*py+'%) scale('+zoom+')':'none'
+ }
+ $('reset').textContent=Math.round(100*zoom)+'%'
+ $('minus').disabled=zoom<=1
+ $('plus').disabled=zoom>=4
+}
+function scaleTo(next,x=0,y=0){
+ const z=Math.max(1,Math.min(4,next))
+ px=x-(x-px)*z/zoom;py=y-(y-py)*z/zoom;zoom=z
+ refreshZoom()
+}
+function interactive(el,index){
+ let drag=null,suppress=false
+ el.addEventListener('pointerdown',e=>{
+   if((index!==null&&!split)||e.button!==0||zoom<=1)return
+   drag=[e.clientX,e.clientY,px,py]
+   suppress=false
+   el.setPointerCapture(e.pointerId)
+   el.classList.add('drag')
+ })
+ el.addEventListener('pointermove',e=>{
+   if(!drag||!el.hasPointerCapture(e.pointerId))return
+   const dx=e.clientX-drag[0],dy=e.clientY-drag[1]
+   if(Math.hypot(dx,dy)>4)suppress=true
+   if(!suppress)return
+   px=drag[2]+dx/el.clientWidth;py=drag[3]+dy/el.clientHeight
+   refreshZoom()
+ })
+ el.addEventListener('lostpointercapture',()=>{
+    drag=null;el.classList.remove('drag')
+    setTimeout(()=>suppress=false,35)
+ })
+ el.addEventListener('click',e=>{
+    if(suppress){e.stopPropagation();return}
+    if(index!==null)return
+    const b=el.getBoundingClientRect()
+    scaleTo(zoom===1?2:1,(e.clientX-b.left)/b.width-.5,(e.clientY-b.top)/b.height-.5)
+ })
+ el.addEventListener('wheel',e=>{
+    if(e.ctrlKey||index!==null&&!split||Math.abs(e.deltaY)<1)return
+    if(innerWidth<=840&&split&&zoom===1)return
+    e.preventDefault()
+    const b=el.getBoundingClientRect()
+    scaleTo(zoom*(e.deltaY>0?.8:1.25),(e.clientX-b.left)/b.width-.5,(e.clientY-b.top)/b.height-.5)
+ },{passive:false})
+}
+function refresh(){
+ $('scene').textContent=fields[group][0]
+ $('hint').textContent=fields[group][1]
+ $('single').hidden=split
+ q('.stage').classList.toggle('compare',split)
+ $('layout').innerHTML=icon(split?'one':'grid')+(split?'单图查看':'三图对照')
+ $('layout').setAttribute('aria-pressed',split)
+ $('single').querySelector('.tag').textContent=labels[active]
+ const hero=$('single').querySelector('img')
+ hero.src=file(group,active);hero.alt=fields[group][0]+'，样片 '+labels[active]
+ choices.forEach((button,i)=>{
+   tabs[i].setAttribute('aria-pressed',i===group)
+   tabs[i].classList.toggle('voted',picks[i]!==-1)
+   button.setAttribute('aria-pressed',active===i)
+   button.querySelector('.mark').hidden=picks[group]!==i
+   button.setAttribute('aria-label','样片 '+labels[i]+(picks[group]===i?'，已选':''))
+   const im=button.querySelector('img')
+   if(im.getAttribute('src')!==file(group,i))im.src=file(group,i)
+ })
+ const picked=picks[group]===active
+ $('pick').innerHTML=icon(picked?'check':'pick')+(picked?'已选 ':'选这张 ')+labels[active]
+ $('pick').setAttribute('aria-pressed',picked)
+ $('progress').textContent='已选 '+picks.filter(i=>i>=0).length+' / 3 组'
+ $('next').innerHTML=(group<2?'下一组':'看结果')+icon('next')
+ $('guide').textContent=split?'点图切换编号。用加减键同步缩放，拖动查看同一处。':'点图放大，拖动看细节。切换时保留放大位置。'
+ refreshZoom()
+}
+function switchScene(i){
+ if(group!==i){group=i;active=Math.max(0,picks[group]);zoom=1;px=py=0}
+ refresh()
+}
+function results(){
+ const count=picks.filter(i=>i>=0).length
+ $('summary').textContent=count?'你选了 '+count+' 组，金色标出你的选择。各组的编号顺序不同。':'还没做选择。各组的编号顺序不同。'
+ q('tbody').innerHTML=fields.map((a,g)=>'<tr><th>'+a[0]+'</th>'+sequence[g].map((m,i)=>'<td'+(picks[g]===i?' class="chosen"':'')+'>'+(picks[g]===i?'✓ ':'')+keyNames[m]+'</td>').join('')+'</tr>').join('')
+ $('copy').disabled=count===0
+ $('copy').textContent='复制选择'
+ $('manual').hidden=true
+ $('answers').showModal()
+}
+$('copy').onclick=async()=>{
+ const text=fields.map((f,i)=>f[0]+' '+(picks[i]<0?'未选':labels[picks[i]]+'（'+keyNames[sequence[i][picks[i]]]+'）')).join('，')
+ try{await navigator.clipboard.writeText(text);$('copy').textContent='已复制'}
+ catch{$('manual').value=text;$('manual').hidden=false;$('manual').select()}
+}
+$('result').onclick=results
+$('next').onclick=()=>group===2?results():switchScene(group+1)
+$('back').onclick=()=>$('answers').close()
+$('about').onclick=()=>$('info').showModal()
+$('pick').onclick=()=>{
+ picks[group]=picks[group]===active?-1:active
+ try{localStorage.setItem(key,JSON.stringify(picks))}catch{}
+ refresh()
+}
+$('layout').onclick=()=>{split=!split;refresh()}
+$('minus').onclick=()=>scaleTo(zoom-.5)
+$('plus').onclick=()=>scaleTo(zoom+.5)
+$('minus').innerHTML=icon('minus')
+$('plus').innerHTML=icon('plus')
+$('reset').onclick=()=>scaleTo(1)
+for(const dialog of document.querySelectorAll('dialog')){
+ const close=dialog.querySelector('button.close')
+ close.innerHTML=icon('close');close.onclick=()=>dialog.close()
+ dialog.addEventListener('click',e=>{if(e.target===dialog){
+    const rect=dialog.getBoundingClientRect()
+    if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close()
+ }})
+}
+for(let i=0;i<3;i++){
+ const tab=document.createElement('button')
+ tab.innerHTML='<span class="num no">'+labels[i]+'</span>'+fields[i][0]+'<i></i>'
+ tab.onclick=()=>switchScene(i)
+ q('nav').append(tab)
+ tabs.push(tab)
+ const b=document.createElement('button')
+ b.className='choice'
+ b.innerHTML='<span class="window"><img alt="" class="photo" draggable="false"></span><span class="tag">'+labels[i]+'</span><span hidden class="mark">'+icon('check')+'</span>'
+ b.onclick=()=>{active=i;refresh()}
+ $('rail').append(b)
+ choices.push(b)
+ interactive(b.querySelector('.window'),i)
+}
+interactive($('single'),null)
+document.addEventListener('keydown',e=>{
+ if(q('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey)return
+ if(['1','2','3'].includes(e.key)){active=Number(e.key)-1;refresh()}
+ else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){active=(active+(e.key==='ArrowLeft'?2:1))%3;refresh()}
+ else if(e.key==='-'||e.key==='='){scaleTo(zoom+(e.key==='-'?-.5:.5))}
+ else if(e.key==='Escape'||e.key==='0')scaleTo(1)
+ else if(e.key==='Enter'&&document.activeElement===$('single'))scaleTo(zoom===1?2:1)
+})
+refresh()
+</script>
+</body></html>
