@@ -503,14 +503,19 @@ window.createLixingHall = function createLixingHall(renderer, T) {
     }
   }));
   dots.repeat.set(5,3);leather.bumpMap=dots;leather.bumpScale=.0027;
-  room.userData.awardPlates=[];
+  // Keep the two hit targets separate from the meshes batched by material below.
+  room.userData.awards=[];
   for(const [x,kind] of [[-.814,'star'],[.814,'basketball']]){
     const y=top+.012,z=tableZ;
     const f=tableZ+.567;
     box(x,.705,f,1.412,.258,.051,brass);
     box(x,.705,f+.028,1.381,.227,.014,noir);
     for(const side of [-1,1])for(const up of [-1,1])sphere(x+.651*side,.705+.076*up,f+.039,.0105,brass);
-    room.userData.awardPlates.push(new V3(x,.705,f+.038));
+    room.userData.awards.push({
+      plate:new V3(x,.705,f+.038),
+      crown:new V3(x,y+(kind==='star'?1.21:1.11),z),
+      base:new V3(x,y-.04,z)
+    });
     contact(x,y,z,1.32,.88,.74);
     contact(x,y+.001,z,.98,.78,.94);
     lathe(x,y,z,[[0,0],[.313,0],[.318,.021],[.317,.043],[.303,.056],[.304,.065],[.275,.079],
