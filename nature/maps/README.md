@@ -10,3 +10,7 @@
 | bark.jpg、bark-n.jpg | [Pine Bark](https://polyhaven.com/a/pine_bark) · Dimitrios Savva | 103, 83, 64 | 1.2 米 |
 
 建议跨度参考 Blender 样区中的约 6 米高松树。山谷大地形可放宽地表平铺跨度，降低远处的重复感。
+
+## 山壁断裂数据
+
+`joints.png` 是本项目通过程序生成的 1536 × 1536 周期性数值纹理，红绿通道存储起伏斜率，蓝色通道存储岩缝遮蔽和边缘亮度。按线性值读取。需要重新计算时，在项目根目录运行 `node nature/maps/bake-joints.cjs`。上述第三方素材清单不包含这份数值纹理。
