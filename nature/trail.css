@@ -1,0 +1,187 @@
+#trailEntry {
+  pointer-events:auto; display:flex; align-items:center; margin-top:15px; gap:8px;
+  color:#112f3f; background:#ffdf9c; border:1px solid #ffecbc; box-shadow:0 4px 18px #00253330;
+  font-weight:700; letter-spacing:.055em; font-size:14px; border-radius:25px; min-height:41px; padding:0 12px;
+}
+#trailEntry:hover {background:#ffedb9}
+#trailEntry svg {width:19px;height:19px;filter:none}
+#trailEntry svg:last-child {width:13px;margin-left:1px}
+#trailEntry+#openAlbum {margin-top:8px}
+#trailStill {position:absolute;inset:0;z-index:7;background-position:center;background-size:cover;overflow:hidden;pointer-events:none}
+#trailStill img {height:100%;width:100%;object-fit:contain;backdrop-filter:blur(38px) brightness(.72)}
+#experience[data-preview-only][data-story] #stillPreview {filter:blur(30px) brightness(.7)}
+#experience[data-preview-only][data-story] #stillPreview figcaption {display:none}
+#trailPins {position:absolute;inset:0;pointer-events:none}
+#trailPins button {
+  position:absolute;left:0;top:0;pointer-events:auto;translate:-50% -50%;height:31px;
+  color:#f6ffef;background:#0a454bea;box-shadow:0 3px 12px #05202655;
+  font-size:13px;font-weight:600;gap:6px;letter-spacing:.03em;padding:0 10px;
+  border:1px solid #a6e3d8;border-radius:21px;white-space:nowrap;
+}
+#trailPins button:before {content:'';width:7px;height:9px;background:#b3f1ce;border-radius:7px 1px 7px 1px;rotate:15deg}
+#trailPins button:after {content:'';width:1px;height:9px;background:#ddffee;position:absolute;top:100%;left:50%;box-shadow:0 0 4px #002c40}
+#trailPins button:is(:hover,:focus-visible){background:#176664}
+[data-view=map] #trailPins,[data-hunting] :is(#trailEntry,#trailPins,#trailSheet),[data-story] :is(#sites,#height,#honorPin,#trailPins,#marker,#targetName,#hint){display:none!important}
+#experience[data-story] .tools {opacity:.95}
+.trailPaper {
+  --pine:#195a53;--ink:#133948;--sheet:#fffaf0;--serif:KaiTi,STKaiti,'Microsoft YaHei',serif;
+  color:var(--ink);background:var(--sheet);border:1px solid #fbf3dc;
+  border-radius:21px;padding:0;overflow:hidden;box-shadow:0 15px 65px #041c3161,0 1px 3px #051c2c28;
+}
+.trailPaper h2,.trailPaper h3,.trailPaper p,#trailLight h3,#trailLight p,#trailLight figure {margin:0}
+.trailPaper button:hover {background:#195a5310}
+.trailPaper button:focus-visible {outline:3px solid #b67418;outline-offset:-3px}
+.trailPaper h2 {font:700 30px/1.25 var(--serif);letter-spacing:.035em}
+.trailPaper small {font-size:12px;letter-spacing:.04em}
+#trailGuide {
+  margin:auto;width:min(960px,94vw);height:min(790px,90dvh);max-width:none;max-height:none;
+}
+#trailGuide[open] {display:flex;flex-direction:column}
+#trailGuide::backdrop {background:#031f306b;backdrop-filter:blur(5px)}
+#trailGuide header {
+  display:flex;justify-content:space-between;align-items:center;color:#fff9e8;
+  padding:17px clamp(18px,3vw,34px);background:#154756;
+  background-image:linear-gradient(110deg,#103749,#16625d);border-bottom:3px solid #e0b46b;
+}
+#trailGuide header small {display:block;margin-bottom:4px;color:#f6d392;letter-spacing:.14em}
+#guideClose,#trailClose,#lightClose {border-radius:50%;height:36px;width:36px;background:#ffffff21}
+#guideClose:hover,#lightClose:hover {background:#ffffff40}
+#guideBody {padding:4px clamp(14px,2.6vw,32px) 30px;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#guideBody section {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 15px}
+#guideBody h3 {grid-column:1/-1;color:var(--pine);font:700 20px/1.35 var(--serif);margin:18px 0 0;display:flex;align-items:center;gap:12px}
+#guideBody h3:after {content:'';height:1px;background:#dcd9c7;flex:1}
+#guideBody button {width:100%;min-height:64px;text-align:left;justify-content:flex-start;gap:11px;border-radius:11px;padding:5px}
+#guideBody button.here {background:#f4e7c6}
+#guideBody img {object-fit:cover;width:60px;height:54px;border-radius:8px;flex:none}
+#guideBody button span {display:grid;gap:4px;min-width:0}
+#guideBody strong {font-size:15px;letter-spacing:.035em}
+#guideBody button small {color:#526b6d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0}
+#guideBody svg {width:15px;flex:none;margin-left:auto;color:#657972}
+#trailSheet {
+  position:absolute;z-index:14;right:clamp(14px,2vw,30px);top:calc(50% + 9px);translate:0 -50%;
+  width:min(386px,39vw);max-height:calc(100dvh - 166px);display:flex;flex-direction:column;
+}
+.trailBar,#trailSheet footer {display:flex;align-items:center;justify-content:space-between;padding:7px 12px;flex:none}
+.trailBar {color:var(--pine);background:#eaf1e7}
+#trailDirectory {font-size:13px;gap:7px;font-weight:600;padding:8px 9px;border-radius:12px}
+#trailDirectory svg {width:16px;height:16px}
+#trailClose {background:#143a4910;width:32px;height:32px}
+#trailClose:hover {background:#143a4920}
+#trailBody {padding:15px 19px 12px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#trailBody header small {display:block;color:var(--pine);font-weight:600;margin-bottom:3px;letter-spacing:.085em}
+#trailBody header p {margin:5px 0 13px;font-size:14px;color:#41595b;line-height:1.6}
+#trailPages {margin-top:10px;display:flex;gap:7px;align-items:center;justify-content:center}
+#trailPages>button,#trailPrev {width:32px;height:35px;border-radius:20px;background:#e7eee5;flex:none}
+#trailPages>button:hover,#trailPrev:hover {background:#d4e5d6}
+#trailPages svg,#trailSheet footer svg {width:16px;height:16px}
+#trailThumbs,#trailWeeks {display:flex;position:relative;gap:6px;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:2px 0}
+#trailThumbs button {width:44px;flex:none;height:38px;border-radius:7px;border:2px solid transparent;overflow:hidden}
+#trailThumbs button[aria-pressed=true] {border-color:#167566}
+#trailThumbs img {width:100%;height:100%;object-fit:cover}
+#trailWeeks {display:grid;grid-template-columns:repeat(3,1fr) 1.5fr repeat(4,1fr);gap:4px;margin:0 0 8px}
+#trailWeeks button {background:#ecece1;border-radius:6px;font-size:13px;height:30px;white-space:nowrap;padding:0}
+#trailWeeks button[value="12–13"] {font-size:11px}
+#trailWeeks button:hover {background:#dae5db}
+#trailWeeks button[aria-pressed=true] {background:var(--pine);color:white}
+#trailPicture {position:relative;width:100%;overflow:hidden;margin:0 0 9px;border-radius:10px;display:flex;background:#102d36;cursor:zoom-in}
+#trailPicture img {width:100%;height:clamp(150px,26dvh,266px);object-fit:contain}
+[data-story=house] #trailPicture img {height:clamp(126px,calc(100dvh - 648px),240px)}
+#trailPicture svg {position:absolute;bottom:7px;right:7px;color:white;background:#072132a8;border-radius:8px;padding:6px;width:30px;height:30px}
+#trailCopy small {color:#8c5a1b;font-weight:650}
+#trailCopy h3 {font-size:17px;line-height:1.42;margin:3px 0}
+#trailCopy p {font-size:14px;line-height:1.7;color:#304c51}
+#trailPicture[hidden]+#trailCopy {padding:24px 19px;border:1px solid #d5d4b9;border-radius:10px;background:repeating-linear-gradient(transparent 0 29px,#6c918119 29px 30px)}
+#trailSheet footer {border-top:1px solid #dfddcc;padding:9px 18px}
+#trailNext {background:var(--pine);border-radius:23px;color:white;gap:8px;padding:0 14px;min-height:36px;font-size:14px;font-weight:600}
+#trailNext small {color:#daefdf;font-weight:400}
+#trailNext:hover {background:#1c7067}
+#trailLeaves {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+#trailLeaves button {position:relative;display:block;overflow:hidden;border-radius:7px;aspect-ratio: .7;background:#e7eadf}
+#trailLeaves img {width:100%;height:100%;object-fit:cover;display:block}
+#trailLeaves span {position:absolute;bottom:0;left:0;right:0;padding:7px 0 2px;font-size:10px;color:white;background:linear-gradient(transparent,#031b2be8);font-weight:700;letter-spacing:.045em}
+#trailLeaves button:is(:hover,[aria-pressed=true]) {outline:2px solid #cc841e;outline-offset:0}
+#trailLight {width:100%;height:100%;max-height:none;max-width:none;border:none;color:white;background:#041722ef;padding:0}
+#trailLight::backdrop {background:#041722a6}
+#trailLight[open] {display:grid;grid-template-columns:60px minmax(0,1fr) 60px;align-items:center;padding:20px}
+#trailLight figure {display:flex;flex-direction:column;align-items:center;gap:14px;grid-column:2;grid-row:1}
+#trailLight figure img {width:100%;height:calc(100dvh - 184px);object-fit:contain}
+#trailLight figcaption {text-align:center;max-width:720px;font-size:15px;line-height:1.65}
+#trailLight h3 {font-size:17px;color:#ffdd98;margin-bottom:3px}
+#trailLight button {border-radius:26px;background:#ffffff1e;width:46px;height:46px;justify-self:center}
+#trailLight button:hover {background:#ffffff3d}
+#lightClose {position:absolute;z-index:1;right:16px;top:16px}
+#lightNext {grid-column:3;grid-row:1}
+#lightPrev {grid-column:1;grid-row:1}
+#trailPins [data-key=midterm],#trailPins [data-key=midterm]:hover{background:#ffdf99;color:#482d13;border-color:#fff2bf}
+#trailPins [data-key=midterm]:before{clip-path:polygon(50% 0,62% 36%,100% 38%,70% 61%,81% 100%,50% 77%,19% 100%,30% 61%,0 38%,38% 36%);border-radius:0;rotate:0deg;width:13px;height:13px;background:#965611}
+#guideBody [data-key=midterm]{background:#f8e6be}
+#hallMidterm{pointer-events:auto;margin-left:auto;margin-right:12px;padding:8px 14px;border-radius:22px;font-size:14px;font-weight:700;background:#ffe0a3;color:#502d13}
+#hallMidterm svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7}
+#awardMenu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 10px}
+#awardMenu button{background:#f6eedb;padding:6px 0;color:#684a21;font-size:12px;border-radius:6px}
+#awardMenu button:is(:hover,[aria-pressed=true]){background:#8f5921;color:white}
+[data-story=midterm] #trailPicture img{height:clamp(120px,calc(100dvh - 640px),245px)}
+[data-story=midterm] #trailBody header small{color:#905812}
+[data-story=midterm] #trailBody header p{font-size:13px;margin:4px 0 9px}
+#midtermStage{position:absolute;z-index:13;inset:77px calc(min(386px,39vw) + 64px) 95px clamp(36px,5vw,96px);display:grid;place-items:center;pointer-events:none}
+#midtermStage #trailPicture{width:min(100%,calc((100dvh - 190px) * 1.333),920px);aspect-ratio:4/3;outline:1px solid #dbb873;border:7px solid #fffcf0;box-shadow:0 12px 45px #08273866,0 2px 8px #08273840;pointer-events:auto;margin:0}
+#midtermStage #trailPicture img{height:100%;width:100%;object-fit:contain}
+@media(min-width:930px) and (min-height:600px){
+  [data-story=midterm] #awardMenu{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:16px 0}
+  [data-story=midterm] #awardMenu button{font-size:14px;padding:9px 0}
+  [data-story=midterm] #trailCopy{border-top:1px solid #ddd5c2;padding:13px 0 4px}
+  [data-story=midterm] #trailCopy h3{font:700 24px/1.5 var(--serif)}
+  #experience[data-story=midterm] .brand>button{display:none}
+}
+@media(max-width:920px){
+  #guideBody section {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #trailSheet {width:min(356px,44vw)}
+  #trailBody {padding:12px 14px}
+}
+@media(max-width:680px),(max-height:540px){
+  #trailEntry {font-size:12px;min-height:34px;padding:0 10px;gap:5px;margin-top:9px}
+  #trailEntry svg {width:16px;height:16px}
+  #trailEntry+#openAlbum {margin-top:6px}
+  #trailGuide h2,#trailBody h2 {font-size:24px}
+  #trailGuide header {padding:12px 16px}
+  #guideBody section {gap:4px}
+  #guideBody button {gap:7px;min-height:54px}
+  #guideBody img {width:42px;height:43px}
+  #guideBody svg {display:none}
+  #guideBody strong {font-size:13px}
+  #guideBody button small {font-size:11px}
+  #trailLight[open] {padding:12px;grid-template-columns:1fr}
+  #trailLight figure {grid-column:1}
+  #trailLight figure img {height:calc(100dvh - 218px)}
+  #trailLight figcaption {font-size:14px;max-width:90vw}
+  #trailLight #lightNext,#trailLight #lightPrev {position:absolute;top:42%;background:#071e32aa;width:38px;height:40px}
+  #lightPrev {left:8px} #lightNext {right:8px}
+  #hallMidterm{font-size:12px;padding:7px 10px;gap:4px;margin-right:6px}
+  #trailPins button {font-size:12px;height:29px;padding:0 8px}
+}
+@media(max-height:590px) and (orientation:landscape){
+  #trailSheet {top:50%;max-height:calc(100dvh - 16px);right:9px;width:40vw}
+  [data-story] :is(.tools,nav){display:none!important}
+}
+@media(max-width:760px) and (orientation:portrait) {
+  #experience[data-story] :is(nav,.brand,.tools){display:none!important}
+  #trailSheet {width:calc(100% - 16px);right:8px;top:auto;bottom:max(8px,env(safe-area-inset-bottom));translate:none;max-height:56dvh}
+  #trailSheet .trailBar {padding:4px 10px}
+  #trailBody {padding:10px 14px}
+  #trailBody header h2 {display:inline}
+  #trailBody header small {display:block;margin-bottom:0}
+  #trailBody header p {margin:3px 0 9px;font-size:13px}
+  #trailPage {display:flex;align-items:center;gap:11px}
+  #trailPicture {width:44%;margin:0;flex:none}
+  #trailPicture img {height:clamp(120px,19dvh,165px)}
+  [data-story=house] #trailPicture img {height:clamp(108px,16dvh,149px)}
+  #trailCopy h3 {font-size:15px}
+  #trailCopy p {font-size:13px;line-height:1.6}
+  #trailSheet footer {padding:6px 13px}
+  #trailLeaves {max-width:376px;margin:auto}
+}
+@media(max-width:380px) {#guideBody section {grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference) {
+  #trailSheet:not([hidden]),#trailGuide[open] {animation:trailRise .25s ease-out}
+  @keyframes trailRise {from {opacity:.2;margin-bottom:-7px}}
+}

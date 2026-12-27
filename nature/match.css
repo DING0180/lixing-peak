@@ -1,0 +1,141 @@
+#pairBook{--fir:#185649;--spruce:#123e38;--mist:#e7efe8;--cream:#fbfaf4;--gold:#c38d3d;--muted:#5f736b;--line:#d3ded5;background:var(--cream);color:var(--spruce);width:100%;height:100dvh;max-width:none;max-height:none;padding:0;border:0;margin:0;font:15px/1.5 'Microsoft YaHei UI','PingFang SC',sans-serif;overscroll-behavior:contain}
+#pairBook::backdrop{background:#fbfaf4}
+#pairBook :where(h1,h2,h3,p){margin:0;letter-spacing:.02em;color:inherit;text-shadow:none;line-height:1.32}
+#pairBook button{border-radius:9px;gap:6px;cursor:pointer;line-height:1.35;transition:background .1s,border-color .1s;color:inherit;border:0;box-shadow:none;background:transparent}
+#pairBook button:not(:disabled):hover{background-color:#e4eee6}
+#pairBook button:focus-visible{outline:3px solid #c0822b;outline-offset:1px}
+#pairBook button:disabled{cursor:default}
+#pairBook svg{flex:none;width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.pairWrap{display:flex;flex-direction:column;width:min(1150px,94vw);margin:auto;height:100%;min-height:650px;gap:clamp(12px,2.2vh,26px);padding:clamp(14px,2.55vh,28px) 0}
+.pairTop,.pairBrand,.pairControls,.pairQuestion,.pairTurn,.pairUpdate,.pairSearch,.pairFoot>div:first-child,.pairReviewTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pairTop{border-bottom:1px solid var(--line);padding-bottom:clamp(10px,1.9vh,20px)}
+#pairBook .pairBrand>svg{width:46px;height:46px;stroke:none}
+#pairBook .pairBrand small{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.08em}
+#pairBook .pairBrand h1{font-size:clamp(20px,1.8vw,26px);font-family:inherit;line-height:1.3;margin-top:2px}
+.pairControls{gap:9px}
+#pairBook .pairControls button{font-size:14px;background:#fffef9;border:1px solid var(--line);padding:0 13px;min-height:39px;font-weight:600}
+#pairBook #pairExit{background:var(--fir);color:#fffef5;border-color:var(--fir)}
+#pairBook #pairExit:hover{background:#0e443a}
+.pairMain{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:clamp(24px,4vw,54px);min-height:0;flex:1}
+.pairPortrait{min-height:0;display:flex;flex-direction:column;overflow:hidden;border-radius:20px;background:#153f38;box-shadow:0 6px 20px #0a342f1a}
+#pairBook #pairImage{display:block;position:relative;flex:1;min-height:0;width:100%;overflow:hidden;border-radius:0;cursor:zoom-in;background:#102e29}
+#pairImage img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 7%}
+#pairBook #pairImage svg,#pairIndex{position:absolute;top:14px;background:#0e332dd9;color:#fff9e6;backdrop-filter:blur(9px);border:1px solid #fff5}
+#pairBook #pairImage svg{width:34px;height:34px;right:14px;padding:7px;border-radius:50%}
+#pairIndex{left:14px;border-radius:20px;font-size:13px;font-weight:bold;padding:7px 13px;letter-spacing:.05em}
+#pairBook .pairTurn{padding:10px 15px;color:#fffff5;gap:4px}
+#pairBook .pairTurn>button{width:36px;height:36px;border-radius:50%;background:#ffffff17}
+#pairBook .pairTurn>button:hover{background:#ffffff36}
+.pairTurn>div{display:flex;gap:12px;align-items:center}
+#pairSelected{font-size:17px;letter-spacing:.07em}
+#pairBook #pairRemove{font-size:12px;color:#f7d199;padding:5px;background:transparent}
+.pairChoices{min-width:0;min-height:0;display:flex;flex-direction:column;gap:clamp(8px,1.7vh,20px);padding:2px 0}
+#pairBook .pairQuestion h2{font-size:clamp(22px,2.15vw,32px);font-weight:700;letter-spacing:.045em}
+.pairQuestion>div{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--fir)}
+#pairProgress{width:clamp(68px,8vw,115px);height:8px;border-radius:20px;overflow:hidden;border:none;background:var(--mist);accent-color:var(--fir)}
+#pairProgress::-webkit-progress-bar{background:#dfe7df}
+#pairProgress::-webkit-progress-value{background:var(--fir);border-radius:14px}
+.pairSearch label{display:flex;align-items:center;gap:9px;border:1px solid #cad6ce;border-radius:10px;background:#fff;flex:1;color:#63776d;padding:0 13px;min-width:0}
+.pairSearch label:focus-within{border-color:var(--fir);box-shadow:0 0 0 2px #18564921}
+#pairSearch{outline:none;font:inherit;color:var(--spruce);min-width:0;border:none;height:clamp(37px,5.5vh,46px);flex:1;background:none;padding:0}
+#pairBook :is(#pairSkip,#pairUndo,#pairOverview){font-size:14px;padding:6px 9px;font-weight:600;color:var(--fir);flex:none}
+#pairBook :is(#pairSkip,#pairUndo):disabled{opacity:.43}
+#pairNames{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr));min-height:0;gap:clamp(5px,1.06vh,12px) clamp(6px,1vw,13px)}
+#pairBook #pairNames button{padding:0 3px;font-size:clamp(15px,1.3vw,19px);font-weight:600;border:1px solid #cedbd2;background:#fff;border-radius:10px;position:relative;white-space:nowrap;letter-spacing:.03em}
+#pairBook #pairNames button:enabled:hover{background:var(--fir);color:white;border-color:var(--fir)}
+#pairBook #pairNames button:disabled{color:#728379;background:#ebeee7;border-color:transparent;font-weight:400}
+#pairBook #pairNames button.current{color:#714906;background:#f9eac9;border-color:#cea160}
+#pairNames small{font-size:10px;position:absolute;top:1px;right:4px;letter-spacing:0}
+#pairNames:not([data-empty=""])::after{content:attr(data-empty);grid-column:1/-1;text-align:center;color:var(--muted)}
+.pairUpdate{font-size:13px;color:var(--muted);min-height:25px}
+#pairBook #pairUndo{padding-block:2px}
+#pairBook #pairUndo svg{width:15px}
+.pairFoot{border-top:1px solid var(--line);padding-top:8px}
+#pairBook .pairFoot h3{font-size:16px}
+.pairFoot h3 small{font-size:12px;font-weight:400;color:var(--muted);padding-left:6px}
+#pairRail{display:grid;grid-template-columns:repeat(28,minmax(31px,1fr));gap:4px;padding:4px;overflow:auto;scrollbar-width:thin}
+#pairBook #pairRail button,#pairBook #pairSummary button{display:block;position:relative;overflow:hidden;border-radius:6px;background:var(--mist);min-width:0}
+#pairBook #pairRail button{height:clamp(48px,7.8vh,76px)}
+#pairBook #pairRail button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:1px}
+#pairRail img,#pairSummary img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 11%}
+#pairRail small{position:absolute;inset:auto 0 0;padding:8px 0 1px;font:600 11px/1.2 sans-serif;background:linear-gradient(transparent,#0b2826ec);color:white}
+#pairRail i{display:none}
+#pairRail .done i{display:grid;place-items:center;position:absolute;top:1px;right:1px;background:#13735c;color:white;width:15px;height:15px;border-radius:50%}
+#pairBook #pairRail svg{width:11px;height:11px;stroke-width:3}
+#pairSummary{flex:1;display:grid;gap:12px;overflow:auto;scrollbar-width:thin;grid-template-columns:repeat(7,minmax(0,1fr));padding:0 6px 10px}
+.pairReviewTop{grid-column:1/-1;font-size:15px;font-weight:600}
+#pairBook #pairSummary button{flex:none;min-height:170px;height:clamp(175px,27vh,285px);padding-bottom:32px}
+#pairBook #pairSummary b{display:block;line-height:32px}
+#pairBook #pairSummary .todo b{background:#f9eac9;color:#734817}
+#pairSummary small{position:absolute;top:5px;left:5px;color:#fff;background:#133f38de;padding:3px 7px;border-radius:6px}
+#pairZoom{margin:auto;padding:0;inset:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:#081f1aeb}
+#pairZoom::backdrop{background:#092c23af}
+#pairBook #pairZoom button{width:100%;height:100%;background:transparent;cursor:zoom-out}
+#pairZoom img{width:100%;height:100%;object-fit:contain}
+#pairZoom span{position:absolute;right:16px;top:16px;color:white;background:#143d35b8;font-size:27px;border-radius:50%;width:44px;height:44px;line-height:40px}
+@media(max-width:920px){
+ .pairWrap{min-height:610px;width:95vw;gap:12px}
+ .pairMain{gap:20px;grid-template-columns:minmax(0,37fr) minmax(0,63fr)}
+ #pairSummary{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #pairBook .pairControls button{padding:0 10px;font-size:13px}
+ #pairBook .pairBrand>svg{width:38px;height:38px}
+ #pairBook #pairNames button{font-size:15px}
+ #pairProgress{width:57px}
+ #pairBook .pairTurn{padding:8px}
+ .pairTurn>div{gap:0;flex-direction:column}
+ #pairBook #pairRemove{padding:1px}
+ .pairChoices{gap:10px}
+ #pairNames small{top:auto;bottom:0;font-size:9px}
+}
+@media(max-width:690px) and (orientation:portrait){
+ .pairWrap{width:100%;min-height:705px;gap:10px;padding:10px 12px}
+ .pairTop{gap:4px;padding-bottom:9px}
+ .pairBrand{gap:6px}
+ #pairBook .pairBrand>svg{display:none}
+ #pairBook .pairBrand h1{font-size:16px;letter-spacing:0}
+ #pairBook .pairBrand small{display:block;font-size:9px;letter-spacing:0}
+ .pairControls{gap:4px}
+ #pairBook .pairControls button{font-size:12px;padding:0 7px;min-height:33px;border-radius:7px}
+ #pairBook .pairControls svg{display:none}
+ .pairMain{display:flex;flex-direction:column;gap:11px}
+ .pairPortrait{flex:none;display:grid;grid-template-columns:1fr 80px;width:100%;height:clamp(177px,28dvh,315px);border-radius:12px}
+ #pairImage img{object-position:center 3%;object-fit:cover;width:clamp(175px,54vw,300px);margin:auto;inset:0}
+ #pairBook #pairImage{background:#dce4dc}
+ #pairBook #pairImage svg{right:6px;top:6px;width:26px;height:26px;padding:5px}
+ #pairIndex{font-size:11px;padding:4px 7px;top:6px;left:6px}
+ .pairTurn{flex-direction:column}
+ #pairSelected{font-size:14px}
+ .pairChoices{flex:1;gap:8px}
+ #pairBook .pairQuestion h2{font-size:19px}
+ .pairQuestion>div,.pairUpdate,#pairBook :is(#pairSkip,#pairUndo,#pairOverview){font-size:12px}
+ #pairSearch{height:33px;font-size:14px}
+ .pairSearch label{padding:0 9px}
+ #pairNames{gap:5px}
+ #pairBook #pairNames button{font-size:14px;border-radius:7px}
+ #pairNames button:disabled small{display:none}
+ .pairFoot{padding-top:3px}
+ #pairBook .pairFoot h3{font-size:14px}
+ #pairBook #pairRail button{height:47px}
+ #pairSummary{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #pairBook #pairSummary button{height:170px}
+}
+@media(max-width:364px){
+ #pairBook .pairControls button{font-size:11px;padding:0 5px}
+ #pairBook .pairBrand h1{font-size:14px}
+ #pairBook #pairNames button{font-size:13px}
+ .pairWrap{padding:8px}
+}
+@media(max-width:690px) and (max-height:740px) and (orientation:portrait){
+ .pairWrap{min-height:650px;gap:6px}
+ .pairChoices{gap:6px}
+ .pairPortrait{height:clamp(160px,26vh,204px)}
+ #pairImage img{width:min(55vw,230px)}
+}
+@media(max-height:565px) and (orientation:landscape){
+ .pairWrap{height:auto;min-height:0;padding:8px 0}
+ #pairBook .pairBrand h1{font-size:18px}
+ .pairMain{min-height:396px}
+ #pairBook #pairNames button{min-height:30px}
+ .pairTop{padding-bottom:5px}
+ .pairChoices{gap:6px}
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f6ef">
+<title>班群影像确认 · 砺行班成长之林</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="nature/review.css">
+</head>
+<body id="reviewApp">
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6m-6-6h10q8 0 8 6t-8 5"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="file" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="tree" viewBox="0 0 24 24"><path d="m10 2-6 9h3l-5 7h16l-5-7h3ZM10 18v4m7-14 1-2 4 7h-2l3 5h-3"/></symbol>
+ <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 20a7 7 0 0 1 14 0m0-16q6 4 0 8m2 2q4 1 4 6"/></symbol>
+ <symbol id="date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5m10-5v5M4 11h16"/></symbol>
+ <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.4"/><path d="m4 17 5-4 3 3 4-5 5 5"/></symbol>
+ <symbol id="large" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3 21 12 6 21Z"/></symbol>
+ <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 1-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-1Z"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+ <symbol id="later" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></symbol>
+ <symbol id="edit" viewBox="0 0 24 24"><path d="m16 3 5 5L8 21H3v-5zm-3 3 5 5"/></symbol>
+</defs></svg>
+<div class="page">
+<header class="mast">
+ <div class="brand">
+  <svg class="badge" viewBox="0 0 60 60" aria-hidden="true">
+   <defs><clipPath id="disc"><circle cx="30" cy="30" r="29.5"/></clipPath></defs>
+   <g clip-path="url(#disc)"><path fill="#164e42" d="M0 0h60v60H0z"/><circle cx="39" cy="17" r="6" fill="#efc077"/>
+   <path d="m0 46 22-32L39 37l8-10 15 20" fill="#94b3a0"/>
+   <path fill="#fff9e9" d="m14 26 8-12 8 11-5-2-3 3-3-3Z"/>
+   <path d="M0 35q13-8 29 4T63 35v25H0Z" fill="#457b5a"/>
+   <path d="M0 50q12-6 30-7t31-14v32H0Z" fill="#103d35"/>
+   <path d="M6 51q13-8 26-6t30-11" stroke="#e9bf78" stroke-width="1.6" fill="none"/>
+   <path d="M13 23 7 36h3l-6 9h18l-6-9h3zM42 29l-5 9h3l-5 6h14l-5-6h3z" fill="#103d35"/></g>
+  </svg>
+  <div><div class="kicker">砺行班 <span>/</span> 成长之林</div><h1>班群影像确认</h1></div>
+ </div>
+ <div class="progressBox"><div><span id="progressLabel">确认进度</span><b id="progressCount"></b></div><progress id="progress" max="1" value="0"></progress></div>
+ <div class="actions">
+  <button class="flat" id="export" title="导出每份影像的确认结果（CSV）"><svg><use href="#file"/></svg>导出记录</button>
+  <a class="outline" id="grove" href="index.html#grove"><svg><use href="#tree"/></svg>成长之林<svg class="tiny"><use href="#next"/></svg></a>
+ </div>
+</header>
+<section class="tools" aria-label="选择待查影像">
+ <nav id="tabs" aria-label="处理状态"></nav>
+ <div class="filters">
+  <label><select id="theme" aria-label="按活动筛选"><option value="">全部活动</option></select><svg><use href="#down"/></svg></label>
+  <label><select id="type" aria-label="按影像类型筛选"><option value="">全部类型</option><option value="photo">照片</option><option value="video">视频</option></select><svg><use href="#down"/></svg></label>
+ </div>
+</section>
+<main id="desk">
+ <section class="viewer" aria-label="影像预览">
+  <div class="stage" id="stage">
+   <div id="media"></div>
+   <div class="counter" id="counter"></div>
+   <button class="circle expand" id="expand" aria-label="放大查看" title="放大查看"><svg><use href="#large"/></svg></button>
+   <button class="circle turn left" id="earlier" aria-label="上一份"><svg><use href="#prev"/></svg></button>
+   <button class="circle turn right" id="later" aria-label="下一份"><svg><use href="#next"/></svg></button>
+  </div>
+  <div class="description">
+   <div class="info"><h2 id="caption"></h2><div id="eventDate"></div></div>
+   <div class="sub"><span id="eventHint"></span><span id="position"></span></div>
+  </div>
+  <div id="film" aria-label="本组缩略图"></div>
+ </section>
+ <section class="picker" id="picker" aria-labelledby="question">
+  <div class="pickTitle"><div><h2 id="question">这是哪位同学？</h2><p id="selectedCount" aria-live="polite"></p></div>
+   <button id="portraits" aria-pressed="false" class="flat"><svg><use href="#people"/></svg><span>对照入学照</span></button>
+  </div>
+  <div class="nameGroups" id="nameGroups">
+   <h3><svg><use href="#star"/></svg>优先核对 <span id="priorityNote">上次未补到影像的 6 位</span></h3>
+   <div class="choices featured" id="featured"></div>
+   <h3 class="alltitle">其他同学 <span>按姓名拼音排列</span></h3>
+   <div class="choices rest" id="others"></div>
+  </div>
+  <div class="pickEnd">
+   <div id="linked" hidden></div>
+   <label class="note"><svg><use href="#edit"/></svg><input id="note" maxlength="80" placeholder="备注（选填），如左边穿蓝衣的同学" aria-label="添加备注" autocomplete="off"></label>
+   <div class="buttons">
+    <button id="exclude" title="保留原片，不加入成长之林">不收录</button>
+    <button id="skip"><svg><use href="#later"/></svg>稍后再看</button>
+    <button id="save" class="primary" disabled><svg><use href="#check"/></svg><span>确认并加入</span></button>
+   </div>
+  </div>
+ </section>
+</main>
+<section id="empty" hidden><svg><use href="#tree"/></svg><h2 id="emptyTitle"></h2><p id="emptyText"></p><button id="reset" class="primary"></button></section>
+<footer>
+ <span id="persistence" role="status"></span>
+ <div id="history"><a id="goLast" hidden></a><button class="flat" id="undoLast" disabled><svg><use href="#undo"/></svg>撤销上一步</button></div>
+</footer>
+</div>
+<dialog id="zoom" aria-label="放大查看"><div id="zoomMedia"></div><button class="circle" id="closeZoom" aria-label="关闭大图"><svg><use href="#close"/></svg></button><div id="zoomTitle"></div></dialog>
+<div class="toast" role="status" id="toast" hidden></div>
+<script src="nature/review-data.js"></script>
+<script src="nature/review-state.js"></script>
+<script src="nature/review-bridge.js?v=12"></script>
+<script src="nature/review.js?v=12"></script>
+</body>
+</html>

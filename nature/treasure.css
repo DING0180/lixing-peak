@@ -1,0 +1,146 @@
+#experience #scene.overFind { cursor:pointer; }
+#findSquirrel {
+  display:flex; pointer-events:auto; margin-top:8px; min-height:39px; padding:0 13px;
+  color:#fff9e8; background:#153848e8; border:1px solid #ffe2a580;
+  font-size:14px; font-weight:600; letter-spacing:.06em; gap:7px;
+}
+#findSquirrel svg { width:20px; height:20px; color:#ffd388; }
+#findSquirrel small { display:inline; font:600 12px/1.1 system-ui; color:#ffdb97; letter-spacing:.015em; }
+#findSquirrel:hover { background:#225269; }
+[data-view=map] :is(#findSquirrel,#nutHint,.findTarget),
+[data-hunting] :is(#height,#sites,#honorPin,#marker,#targetName) { display:none!important; }
+#findBook {
+  --paper:#fcf9ef; --pine:#164d50;
+  box-sizing:border-box; width:min(378px,calc(100vw - 24px)); max-width:none;
+  max-height:calc(100dvh - 24px); padding:0; margin:auto auto auto clamp(12px,2vw,32px);
+  border:0; border-radius:22px; overflow:hidden; color:#163b42;
+  background:var(--paper); box-shadow:0 18px 75px #041c2b59,0 0 0 1px #ffffff33;
+}
+#findBook[open] { display:flex; flex-direction:column; }
+#findBook::backdrop { background:#07233454; }
+#findBook header {
+  position:relative; isolation:isolate; flex:none; padding:18px 22px 22px;
+  background:linear-gradient(116deg,#103645 13%,#216264 58%,#71ada1); color:#fff9e8;
+}
+#findBook .bookHills { position:absolute; inset:0; z-index:-1; width:100%; height:100%; stroke:none; }
+#findBook h2 { margin:0; font:700 30px/1.1 KaiTi,STKaiti,"Microsoft YaHei",serif; letter-spacing:.09em; }
+#findBook header p { margin:7px 0 8px; font-size:14px; letter-spacing:.05em; line-height:22px; }
+#findBook b { color:#ffda87; font-size:20px; font-weight:700; }
+#findBook progress { appearance:none; display:block; width:45%; height:6px; border:none; border-radius:8px; overflow:hidden; background:#ffffff38; color:#ffce74; }
+#findBook progress::-webkit-progress-bar { background:transparent; }
+#findBook progress::-webkit-progress-value { background:#ffce74; border-radius:8px; }
+#findBook progress::-moz-progress-bar { background:#ffce74; }
+#findBook header button { position:absolute; top:9px; right:9px; width:35px; height:35px; background:#103640aa; border-radius:50%; }
+#findBook header button:hover { background:#0e3644; }
+#findBook ol {
+  list-style:none; margin:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px;
+  overflow-y:auto; overscroll-behavior:contain; padding:14px 16px 9px; scrollbar-width:thin;
+}
+#findBook li { position:relative; height:clamp(54px,calc((100dvh - 300px)/7),74px); }
+#findBook li button,#findBook .notFound {
+  box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:0; border-radius:13px; border:1px solid #dedfd3; background:#efefe5;
+}
+#findBook li button {
+  width:100%; height:100%; color:#21464b; background:linear-gradient(#fffcf0,#ffedbf);
+  border-color:#ebc678; box-shadow:0 2px 0 #d99c392e;
+}
+#findBook li button:is(:hover,:focus-visible) { transform:translateY(-2px); border-color:#c48726; background:#ffe4a0; }
+#findBook button:focus-visible { outline:3px solid #e79b3d; outline-offset:1px; }
+#findBook li svg { width:auto; height:64%; stroke:none; }
+#findBook .notFound svg { height:54%; }
+#findBook li small { position:absolute; left:6px; top:4px; color:#69796e; font:600 10px/1.1 system-ui; }
+#findBook li button small { color:#95621e; }
+#findBook li span { font-size:12px; font-weight:600; line-height:16px; }
+#findBook .findFinish { grid-column:span 2; display:grid; align-items:center; }
+#findBook .findFinish svg { width:100%; height:100%; }
+#findBook footer { flex:none; padding:4px 16px 15px; }
+#findBook footer p { margin:0 1px 11px; font-size:13px; color:#456163; line-height:1.55; }
+#findBook footer button { width:100%; min-height:42px; background:var(--pine); color:white; font-size:15px; font-weight:600; letter-spacing:.12em; border-radius:13px; }
+#findBook footer button:hover { background:#206465; }
+#findBook footer button::after { content:''; border:solid #ffd786; border-width:2px 2px 0 0; width:7px; height:7px; transform:rotate(45deg); }
+@media(prefers-reduced-motion:no-preference){
+  #findBook[open] { animation:openBookSide .24s ease-out; }
+  @keyframes openBookSide { from { opacity:0; transform:translateX(-24px); } }
+}
+@media(max-height:670px){
+  #findBook header { padding:12px 18px 16px; }
+  #findBook h2 { font-size:26px; }
+  #findBook ol { padding:10px 13px; gap:5px; }
+  #findBook footer { padding:2px 13px 12px; }
+}
+@media(max-height:480px){
+  #findBook { width:min(520px,calc(100vw - 24px)); }
+  #findBook header { padding:12px 16px; }
+  #findBook h2,#findBook header p { display:inline; margin-right:16px; }
+  #findBook progress { margin-top:6px; }
+  #findBook .bookHills { width:50%; left:auto; }
+  #findBook ol { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  #findBook footer { display:flex; align-items:center; gap:12px; }
+  #findBook footer p { margin:0; }
+  #findBook footer button { flex:0 0 120px; }
+}
+#nutHint {
+  position:absolute; z-index:2; bottom:calc(max(25px,5vh) + 66px);
+  left:50%; translate:-50% 0; display:flex; align-items:center; white-space:nowrap;
+  border-radius:25px; color:#fff; padding:8px 14px; background:#102b39dd;
+  font-size:13px; letter-spacing:.03em; pointer-events:none;
+}
+#returnToTrail {
+  position:absolute; z-index:2; bottom:calc(max(25px,5vh) + 66px); left:50%; translate:-50% 0;
+  padding:0 16px; height:39px; background:#103445ee; color:#fffcf2; font-size:14px; white-space:nowrap;
+}
+#returnToTrail svg { width:18px; color:#ffda90; }
+#returnToTrail:hover { background:#225269; }
+[data-hunting] #nutHint { bottom:calc(max(25px,5vh) + 115px); }
+@media(max-height:540px){
+  #returnToTrail { bottom:64px; }
+  [data-hunting] #nutHint { top:12px; bottom:auto; }
+}
+.findTarget {
+  position:absolute; padding:0; border-radius:40%; aspect-ratio:1; pointer-events:none;
+  translate:-50% -50%; background:none!important;
+}
+.findTarget.collected::after {
+  content:'✓'; position:absolute; bottom:0; right:0; width:22px; height:22px;
+  border-radius:100%; background:#123c41da; color:#ffdf94; font:bold 15px/22px system-ui;
+}
+#findStory {
+  width:min(92vw,750px); max-width:none; max-height:94dvh; padding:0; border:none;
+  border-radius:22px; background:#fcf8ee; color:#133549; box-shadow:0 24px 96px #06192a66;
+  font-family:"Microsoft YaHei",sans-serif;
+}
+#findStory::backdrop { background:#061b2bb3; backdrop-filter:blur(5px); }
+#findStory header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 24px 15px; }
+#findStory small { color:#8b5824; font-size:13px; letter-spacing:.09em; font-weight:bold; }
+#findStory h2 { margin:4px 0 0; color:inherit; font-size:clamp(19px,3vw,26px); line-height:1.4; }
+#findStory button { flex:0 0 42px; height:42px; border-radius:50%; background:#e4e8e2; }
+#findStory button:hover { background:#c8d8d6; }
+#findStory figure { margin:0; text-align:center; background:#071925; color:#fff; min-height:48px; }
+#findStory figure :is(img,video) { display:block; width:100%; max-height:61dvh; object-fit:contain; }
+#findStory p { margin:0; padding:16px 24px 21px; font-size:15px; line-height:1.8; }
+#findStory .saved { color:#256451; font-size:13px; font-weight:bold; display:block; padding:0 24px 17px; }
+@media(max-width:680px) {
+  #findSquirrel { min-height:35px; padding:0 10px; font-size:12px; gap:5px; }
+  #findSquirrel svg { height:17px; width:17px; }
+  #findStory header,#findStory p { padding:14px 16px; }
+}
+@media(max-height:540px) {
+  #findSquirrel { min-height:34px; }
+  #nutHint { bottom:65px; }
+  #findStory header,#findStory p { padding:8px 18px; }
+  #findStory figure :is(video,img) { max-height:52dvh; }
+}
+#woodStill { position:absolute; inset:0; display:grid; place-items:center; z-index:9; overflow:hidden; background:#0d2437; }
+#woodStill div { position:absolute; width:min(146vw,max(100vw,160dvh)); aspect-ratio:1.6; }
+#woodStill img { width:100%; display:block; }
+#woodStill .haze { position:absolute; inset:0; height:100%; object-fit:cover; filter:blur(20px); opacity:.32; }
+#experience[data-preview-only][data-hunting] > .brand { z-index:10; }
+#experience[data-preview-only][data-hunting] #openAlbum { display:none; }
+#woodStill > button { position:absolute; right:var(--edge); top:22px; padding:10px 16px; }
+#woodStill .findTarget { pointer-events:auto; min-width:44px; }
+#experience[data-preview-only] #nutHint { bottom:max(18px,5vh); top:auto; z-index:12; }
+#experience[data-preview-only][data-hunting] #honorPin { display:none!important; }
+@media(max-height:440px) {
+  #experience[data-preview-only][data-hunting] > .brand { display:none; }
+}
