@@ -147,6 +147,7 @@ window.createPeakTrail = function ({app, canvas, camera, modelData, fly, pause, 
     if (light.open) light.close();
     placeAwardPhoto(false);
     sheet.hidden=true;
+    if(trackedPivot)fit();
     if(still) still.hidden=true;
     delete app.dataset.story;
     active=focusView=trackedPivot=null;
@@ -172,8 +173,12 @@ window.createPeakTrail = function ({app, canvas, camera, modelData, fly, pause, 
     }
     if (!trackedPivot) return;
     const w=canvas.clientWidth,h=canvas.clientHeight;
-    const usableWidth=narrow.matches?w:w-sheet.offsetWidth-22;
-    const usableHeight=narrow.matches?h-sheet.offsetHeight:h;
+    // A full-height journal is an overlay. Fitting the scene into the remaining
+    // sliver would leave an extreme field of view after closing the journal.
+    focusView.overlay=sheet.hidden || (narrow.matches
+      ? sheet.offsetHeight+8>h*.75 : sheet.offsetWidth+22>w*.75);
+    const usableWidth=narrow.matches||focusView.overlay?w:w-sheet.offsetWidth-22;
+    const usableHeight=narrow.matches&&!focusView.overlay?h-sheet.offsetHeight-8:h;
     trackedPivot.frame=3.6*h*Math.max(focusView.span/Math.max(1,usableHeight),focusView.width/Math.max(1,usableWidth));
   }
   new ResizeObserver(fit).observe(sheet);
@@ -411,7 +416,7 @@ window.createPeakTrail = function ({app, canvas, camera, modelData, fly, pause, 
   }
   // Offset the projected view so the chosen landmark stays beside the open page.
   function frame(pivot) {
-    if(!active||!trackedPivot||pivot!==trackedPivot)return;
+    if(!active||!trackedPivot||pivot!==trackedPivot||focusView.overlay)return;
     const projection=camera.projectionMatrix;
     if(narrow.matches)projection.elements[9]-=sheet.offsetHeight/canvas.clientHeight;
     else projection.elements[8]+=(sheet.offsetWidth+18)/canvas.clientWidth;
