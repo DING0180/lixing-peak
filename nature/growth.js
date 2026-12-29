@@ -6,7 +6,8 @@ window.createGrowthJournal = function({app, portraits, byKey, camera, focusTree,
   const weekLabel=n=>n===12?'第 12–13 周':'第 '+n+' 周';
   const key='lixing.ig15.growth.2026.term1.v1';
   const {moves=[],clues=[],hq={},dates={},confirmedAtArchive=[]}=window.growthMoments||{};
-  const {primary,groups,duo,cueNames,descriptions,sequence}=window.growthMoments.spot;
+  const {primary:originalPrimary,groups,duo,cueNames,descriptions,sequence}=window.growthMoments.spot;
+  const primary={...originalPrimary};
   // Enrollment portraits, peripheral appearances and undated name lists stay outside this selection.
   const candidates=new Set(groups.flatMap(([,ids])=>ids)), couples=new Set(duo);
   const primaryFor=(id,n)=>primary[id]?.includes(matcher.name(n-1));
@@ -93,6 +94,18 @@ window.createGrowthJournal = function({app, portraits, byKey, camera, focusTree,
   for(const [id,[src,thumb]] of Object.entries(hq)){
     const pic=catalog.get(id);
     if(pic){pic.src=src;pic.thumb=thumb;}
+  }
+  // Confirmed appearances live alongside the original name references. Older
+  // manual backups can still apply, and removing one pupil never removes a group.
+  for(const {id,source,week,date,topic,seconds,src,thumbs} of window.growthConfirmed||[]){
+    const names=Object.keys(thumbs),video=seconds!=null;
+    const pic={id,week,date,topic,video,src,thumb:thumbs[names[0]],thumbs,
+      title:topic,caption:'',matchIds:[source]};
+    if(video)pic.clip=source;
+    primary[id]=names;
+    notes[id]={names,kind:'已确认出镜',seconds};
+    sources.push(pic);
+    catalog.set(id,pic);
   }
   const stamp=pic=>{
     const parts=/(\d+)月(\d+)日/.exec(pic.date||'');
@@ -286,7 +299,8 @@ window.createGrowthJournal = function({app, portraits, byKey, camera, focusTree,
   let manual=checked(archive),skipped=exclusions(archive),links=new Map(),undo=null,storageIssue='',current=1,bookPhotos=[],at=0;
   try{const existing=localStorage.getItem(key);if(existing){const data=JSON.parse(existing),m=checked(data);skipped=exclusions(data);manual=m;}}
   catch{storageIssue='无法读取本机记录，请先检查备份。';}
-  const getPhotos=n=>sources.filter(x=>links.get(x.id)?.has(n));
+  const getPhotos=n=>sources.filter(x=>links.get(x.id)?.has(n)).map(x=>
+    x.thumbs?{...x,thumb:x.thumbs[matcher.name(n-1)]||x.thumb}:x);
   const contextKinds=new Set(['桌牌','获奖名单','课堂原声点名','家长发言','署名作品','任命名单','课堂点名屏','报到原片']);
   const contextOnly=(x,n)=>!manual.get(x.id)?.has(n)&&
     (contextKinds.has(notes[x.id]?.kind)||x.id==='7faebbe2b88c84be');
