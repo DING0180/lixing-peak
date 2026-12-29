@@ -97,13 +97,14 @@ window.createGrowthJournal = function({app, portraits, byKey, camera, focusTree,
   }
   // Confirmed appearances live alongside the original name references. Older
   // manual backups can still apply, and removing one pupil never removes a group.
-  for(const {id,source,week,date,topic,seconds,src,thumbs} of window.growthConfirmed||[]){
+  const additions=[...(window.growthConfirmed||[]),...(window.growthSupplement||[])];
+  for(const {id,source,week,date,topic,seconds,src,thumbs,provisional=false} of additions){
     const names=Object.keys(thumbs),video=seconds!=null;
-    const pic={id,week,date,topic,video,src,thumb:thumbs[names[0]],thumbs,
+    const pic={id,week,date,topic,video,src,thumb:thumbs[names[0]],thumbs,provisional,
       title:topic,caption:'',matchIds:[source]};
     if(video)pic.clip=source;
     primary[id]=names;
-    notes[id]={names,kind:'已确认出镜',seconds};
+    notes[id]={names,kind:provisional?'补选待核':'已确认出镜',seconds};
     sources.push(pic);
     catalog.set(id,pic);
   }
@@ -322,11 +323,15 @@ window.createGrowthJournal = function({app, portraits, byKey, camera, focusTree,
 
   const sourceCount=items=>new Set(items.map(x=>x.clip||x.id)).size;
   const distinctCount=n=>sourceCount(appearances(n));
+  const minimum=18,maximum=25;
+  const inRange=n=>n>=minimum&&n<=maximum;
+  const targetText=minimum+'–'+maximum+' 张';
+  const countHint=n=>n<minimum?'还差 '+(minimum-n)+' 张':n>maximum?'超出 '+(n-maximum)+' 张':'';
   function classTotals(){
     const rows=treeNumbers.map(appearances);
-    const enough=rows.filter(items=>items.length>=5).length;
-    const varied=rows.filter(items=>sourceCount(items)>=5).length;
-    return enough+' / '+rows.length+' 人满 5 张 · '+varied+' 人满 5 份原片';
+    const enough=rows.filter(items=>inRange(items.length)).length;
+    const all=rows.flat(),extra=all.filter(x=>x.provisional).length;
+    return enough+'/'+rows.length+' 人有 '+targetText+' · 共 '+all.length+' 张'+(extra?'（含 '+extra+' 张补选待核）':'');
   }
   // Pair by confirmed name, never by the order in the source notebook.
   const praiseByName=new Map();
@@ -716,11 +721,13 @@ window.createGrowthJournal = function({app, portraits, byKey, camera, focusTree,
     if(timeline){renderTimeline(entries);return;}
     const remaining=pending().length;
     q('gbCast').textContent=remaining?'核对本人 · '+remaining+' 张':'补充照片';
-    q('gbHelp').textContent=storageIssue||(remaining?'已收 '+own.length+' 张 · 待核 '+remaining+' 张 · 入学照另计':'')||(own.length?sourceCount(own)+' 份原片'+(own.length<5?' · 还差 '+(5-own.length)+' 张':'')+' · 入学照另计':'目前只有入学照，待补 5 张。');
+    const extra=own.filter(x=>x.provisional).length;
+    q('gbHelp').textContent=storageIssue||[remaining?'已收 '+own.length+' 张 · 待核 '+remaining+' 张':sourceCount(own)+' 份原片',
+      extra?'补选待核 '+extra+' 张':'',countHint(own.length),'入学照另计'].filter(Boolean).join(' · ');
     q('gbHelp').hidden=!q('gbHelp').textContent;
     const list=q('gbList');list.replaceChildren();
     bookPhotos.forEach((item,i)=>{
-      const label=(item.verify?'待核 · ':'')+item.title;
+      const label=(item.verify?'待核 · ':item.provisional?'补选 · ':'')+item.title;
       const b=action(list,dateFor(item)+' · '+label,()=>turn(i),'gbRow');
       b.innerHTML='<img loading="lazy" src="'+item.thumb+'" alt=""><span><small></small><strong></strong></span>';
       b.classList.toggle('verifyPhoto',!!item.verify);
@@ -749,7 +756,7 @@ window.createGrowthJournal = function({app, portraits, byKey, camera, focusTree,
     const item=bookPhotos[at],img=q('gbLarge').firstElementChild;
     presentPhoto(img,item);img.alt=item.title;
     q('gbWeek').textContent=[weekLabel(item.week),dateText(item),item.topic===item.title?'':item.topic,(at+1)+' / '+bookPhotos.length].filter(Boolean).join(' · ');
-    q('gbHeading').textContent=item.title;
+    q('gbHeading').textContent=(item.provisional?'补选待核 · ':'')+item.title;
     const t=notes[item.id]?.seconds;
     const still=item.video&&t!=null?'视频 '+pad(Math.floor(t/60))+':'+(t%60).toFixed(2).padStart(5,'0'):'';
     q('gbSource').textContent=still;
@@ -855,7 +862,7 @@ window.createGrowthJournal = function({app, portraits, byKey, camera, focusTree,
     if(pos!=null)return turn(pos);
     if(reviewingAll){
       const others=treeNumbers.slice(current).concat(treeNumbers.slice(0,current-1));
-      const n=others.find(t=>pending(t).length&&appearances(t).length<5)||others.find(t=>pending(t).length);
+      const n=others.find(t=>pending(t).length&&appearances(t).length<minimum)||others.find(t=>pending(t).length);
       if(n)return openQueue(n);
     }
     if(ids.length)turn(ids[0]);
@@ -1401,22 +1408,20 @@ window.createGrowthJournal = function({app, portraits, byKey, camera, focusTree,
   const remainingIn=g=>groups[g][1].filter(id=>!links.has(id)&&viewLater===deferred.has(id));
   function rapidNote(s){q('rapidMsg').textContent=storageIssue||s;}
   function rapidNames(){
-    let done=0,distinct=0;
     const two=active&&couples.has(active.id);
     const hints=active?clues.filter(c=>c.id===active.id&&(!cueNames[c.id]||cueNames[c.id]===c.name)).map(c=>c.name):[];
     for(const [k,b] of [...roster.children].entries()){
-      const n=k+1, name=nameOf(n),photos=appearances(n),have=photos.length,originals=sourceCount(photos),selected=pickNames.has(n),complete=have>=5;
-      if(complete)done++;if(originals>=5)distinct++;
+      const n=k+1, name=nameOf(n),photos=appearances(n),have=photos.length,originals=sourceCount(photos),selected=pickNames.has(n),complete=inRange(have);
       const possible=hints.includes(name)&&!rejected(active,n);
       b.classList.toggle('possible',possible);
       b.classList.toggle('enough',complete);
       b.querySelector('strong').textContent=name;
-      b.querySelector('small').textContent=selected?'已选':(complete?'✓ '+have:have+'/5');
+      b.querySelector('small').textContent=selected?'已选':(complete?'✓ '+have:have<minimum?have+'/'+minimum:have+'/'+maximum);
       b.title=name+' · '+have+' 张照片 · '+originals+' 份原片'+(possible?' · 有待核线索':'');
       b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',selected);
       b.disabled=!active||!matcher.name(k)||rejected(active,n)||(two&&!selected&&pickNames.size>=2);
     }
-    q('rapidMeter').textContent=done+' / '+treeNumbers.length+' 人满 5 张 · '+distinct+' 人满 5 份原片';
+    q('rapidMeter').textContent=classTotals();
     q('rapidNext').hidden=!two;
     q('rapidNext').disabled=!pickNames.size;
     q('rapidNext').textContent=pickNames.size?'确认 '+pickNames.size+' 人':'确认';
