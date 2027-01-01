@@ -178,6 +178,31 @@ window.refineUpperStations = function({model, kit}) {
       ball(c,x,y+.052,z-.017,.071*size,.068*size,.073*size,'cloth',8);
     }
 
+    // Twisted piping around each tier. Berry centres follow the two
+    // different angular offsets in the original cake mesh.
+    for(const [r,top,n,phase] of [[.708,1.631,8,0],[.465,2.095,7,.068]]){
+      for(let j=0;j<n;j++){
+        const angle=tau*j/n+phase,x=r*sin(angle),z=.117-r*cos(angle);
+        for(let i=0;i<16;i++){
+          const t=(i+.5)/16,h=(t-.5)*1.71,d=.0765*Math.sqrt(1-h*h),a=i*2.399+angle;
+          ball(0xffc980,x+d*sin(a),top-.102+.102*h,z+d*cos(a),.0048,.007,.0048,'paint',4);
+        }
+        for(let i=0;i<5;i++){
+          const a=tau*i/5+angle;
+          const p=(s,b)=>[x+s*sin(a)+b*cos(a),top+.009+s*.35,z-s*cos(a)+b*sin(a)];
+          face(i%2?0x529135:0x3b792e,p(0,0),p(.036,.017),p(.083,0),p(.036,-.017));
+        }
+        const b=angle+Math.PI/n,cx=r*sin(b),cz=.117-r*cos(b),base=top-.135;
+        for(let i=0;i<7;i++){
+          const pts=[];
+          for(let k=0;k<=4;k++){
+            const f=k/4,a=tau*i/7+f*1.67,e=.069*(1-f*f);
+            pts.push([cx+e*sin(a)+.018*f*f,base+.135*f,cz+e*cos(a)]);
+            if(k)rod(i%2?0xfff4de:0xffe4c3,pts[k-1],pts[k],.041-.036*(f-.25),.041-.036*f,'paint',5,false);
+          }
+        }
+      }
+    }
     // Fine icing and the little sugar pearls around the two tiers.
     for(const [r,y,count] of [[.796,1.242,36],[.554,1.699,28]]){
       for(let j=0;j<count;j++){
@@ -200,7 +225,7 @@ window.refineUpperStations = function({model, kit}) {
         let x=start, i=0;
         while(x<span){
           const u=Math.min(span,x+(i===0 ? .425+.23*(j%3) : 1.07));
-          face(maple[(j*7+i*2+s+1)%5],[s*x,.089,z],[s*u,.089,z],[s*u,.089,z+.122],[s*x,.089,z+.122],'wood');
+          face(maple[(j*7+i*2+s+1)%5],[s*x,.089,z],[s*u,.089,z],[s*u,.089,z+.122],[s*x,.089,z+.122],'maple');
           x=u;i++;
         }
       }
@@ -290,6 +315,26 @@ window.refineUpperStations = function({model, kit}) {
       if(i===2&&j%4===2)
         ball(gold,p[0],p[1]+.01,p[2],.046,.042,.043,'metal',7);
     }
+    // The velvet hangs off a curved rail. Pleats bunch together at the
+    // top and open slightly under their own weight above the stitched hem.
+    const folds=19,segments=folds*10,rows=9;
+    function curtain(i,row){
+      const t=row/rows, u=i/segments, h=2*u-1;
+      const x=h*(2.506+.068*(1-t));
+      const a=tau*folds*u+.41*sin(6*h)+.37*sin(1.56*t+10*h);
+      const z=-1.409*Math.sqrt(1-.684*h*h)+(.053+.014*(1-t))*cos(a)+.011*sin(2*a);
+      return [x,.049+3.091*t+.026*(1-t)*sin(a+.7),z];
+    }
+    for(let i=0;i<segments;i++){
+      let a=curtain(i,0),b=curtain(i+1,0);
+      rod(0x284680,a,b,.01,.01,'cloth',4,false);
+      for(let j=1;j<=rows;j++){
+        const c=curtain(i+1,j),d=curtain(i,j);
+        face(0x164881,a,b,c,d,'cloth');
+        a=d;b=c;
+      }
+    }
+
     // An apron of fitted maple boards follows the curved front of the stage.
     const edge=z=>Math.min(2.76,3.67*Math.sqrt(Math.max(0,1-((z-.04)/1.814)**2)));
     const tones=[0xbc7a45,0xc58b54,0xb76c3f,0xc88d57,0xbf8148];
@@ -297,8 +342,8 @@ window.refineUpperStations = function({model, kit}) {
       const z=-1.487+.17*j, t=z+.168, x=edge(z), u=edge(t);
       for(const s of signs){
         const joint=s*(.28+(j*3%7)*.116);
-        face(tones[(2*j+1+s)%5],[0,.021,z],[joint,.021,z],[joint,.021,t],[0,.021,t],'wood');
-        face(tones[(j+2+s)%5],[joint,.021,z],[s*x,.021,z],[s*u,.021,t],[joint,.021,t],'wood');
+        face(tones[(2*j+1+s)%5],[0,.021,z],[joint,.021,z],[joint,.021,t],[0,.021,t],'maple');
+        face(tones[(j+2+s)%5],[joint,.021,z],[s*x,.021,z],[s*u,.021,t],[joint,.021,t],'maple');
         rod(brass,[s*x,.026,z],[s*u,.026,t+.002],.017,.017,'metal',5);
       }
     }

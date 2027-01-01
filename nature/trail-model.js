@@ -1,5 +1,5 @@
 // Mark the original Blender objects before the renderer combines meshes by material.
-window.prepareStoryTrail = function (model, ground, T) {
+window.prepareStoryTrail = function (model, ground, T, woodland) {
   const trees = [];
   function tag(root, key) {
     root.traverse(child => {
@@ -55,20 +55,34 @@ window.prepareStoryTrail = function (model, ground, T) {
   map.colorSpace = 'srgb';
   const material = new T.MeshBasicMaterial({map, toneMapped:false});
   const positions = trees.map((tree,index) => {
+    woodland.memorial(tree,index);
     const col=index%columns, row=Math.floor(index/columns);
     const left=col*tileW, top=row*tileH;
     const label=String(index+1).padStart(2,'0');
     ctx.fillText(label,left+104,top+44);
     ctx.fillRect(left+4,top+83,200,297);
-    const photo=new Image();
-    photo.onload=()=>{
-      ctx.drawImage(photo,left+9,top+88,190,286);
-      map.needsUpdate=true;
-    };
-    const url='album/trail/leaf'+label+'.jpg';
-    if(location.protocol!=='file:' || window.peakLocalAssets?.[url]) {
-      photo.src=window.peakLocalAssets?.[url]||url;
+    // A hand-printed seedling keeps each numbered tag legible in scene-only mode.
+    ctx.save();
+    ctx.translate(left+104,top+232);
+    ctx.fillStyle=['#224943','#22516a','#35583f','#86422b'][index%4];
+    ctx.fillRect(-95,-144,190,288);
+    ctx.rotate((index%5-2)*.07);
+    ctx.lineWidth=5;
+    ctx.strokeStyle=ctx.fillStyle='#f4cf81';
+    ctx.beginPath();ctx.moveTo(0,87);ctx.quadraticCurveTo(-6,10,6,-68);ctx.stroke();
+    for(let i=0;i<5;i++){
+      const side=i%2?1:-1,x=side*(31-i),y=42-i*29;
+      ctx.beginPath();ctx.ellipse(x,y,36-i,13,-side*.72,0,Math.PI*2);ctx.fill();
     }
+    ctx.restore();
+    window.peakPack.whenReady(()=>{
+      const photo=new Image();
+      photo.onload=()=>{
+        ctx.drawImage(photo,left+9,top+88,190,286);
+        map.needsUpdate=true;
+      };
+      photo.src='album/trail/leaf'+label+'.jpg';
+    });
     const face = new T.PlaneGeometry(.45,.83);
     const uv = face.attributes.uv;
     for (let i=0; i<uv.count; i++) {

@@ -622,6 +622,42 @@ window.createKeepsakes = function createKeepsakes(T) {
         }
         break;
       }
+      case 27: {
+        root.name='茶花';
+        const wine=0x9d2345, rose=0xd93d59, blush=0xf9889b;
+        bar(0x416a36,.038,[-.12,0,0],[.06,.63,0]);
+        leaf(0x297049,-.075,.16,.025,.49,.12,1.12);
+        leaf(0x4b8c4e,-.018,.29,.038,.48,.127,-1.08);
+        ball(wine,.06,.66,0,.43,.44,.13);
+        for(const [count,r,z,width,length,colour] of [[9,.282,.075,.171,.235,rose],[7,.188,.146,.138,.18,0xeb5771],[5,.109,.192,.096,.133,blush]]){
+          for(let i=0;i<count;i++){
+            const angle=turn*i/count+z*4;
+            ball(colour,.06+r*cos(angle),.66+r*sin(angle),z,width,length,.07,angle-half);
+          }
+        }
+        ball(0xdf8027,.06,.66,.251,.115,.115,.064);
+        for(let i=0;i<10;i++){
+          const angle=turn*i/10;
+          ball(yellow,.06+.075*cos(angle),.66+.075*sin(angle),.29,.023,.024,.021,0,12);
+        }
+        ball(gold,.06,.66,.31,.039,.039,.024,0,12);
+        break;
+      }
+      case 28: {
+        root.name='两支话筒';
+        for(const [side,body,band] of [[-1,0x65346c,0xffbccc],[1,navy,sky]]){
+          const rotate=-side*.34;
+          const position=(distance,z)=>[side*.33-sin(rotate)*distance,.6+cos(rotate)*distance,z];
+          const handle=position(-.25,0),grille=position(.20,0);
+          drum(body,...handle,.107,.62,.143,rotate);
+          drum(band,...position(.059,0),.155,.096,.15,rotate);
+          ball(silver,...grille,.177,.187,.165,rotate,24);
+          arc(slate,...grille,.155,.013,0,turn,[half,0,rotate]);
+          ball(white,...position(.263,.126),.072,.032,.021,rotate,12);
+          ball(band,...position(-.17,.125),.041,.052,.024,rotate,12);
+        }
+        break;
+      }
     }
     flush(root.name);
     // Normalize once. Keep moving parts in their local pivot coordinates.

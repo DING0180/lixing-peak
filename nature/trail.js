@@ -112,8 +112,9 @@ window.createPeakTrail = function ({app, canvas, camera, modelData, fly, pause, 
     }
     const stations=section('成长画册 · 八站');
     ['开学典礼','家政课直播做饭','金佛山拓展','入班仪式','班级文化建设','生日会','篮球赛','冬日晚会'].forEach((name,i)=>{
-      place(stations,name,['第一张合影','戴上厨师帽','金佛山上的雨','写给初三的信','把山搬进教室','今天一起许愿','球进了！','从试镜开始'][i],
-        'album/'+pad(i+1)+'/1.jpg',()=>{guide.close(); hide(); album.openEvent(i,entry);},'station'+(i+1));
+      const image=i===7?'winter-class-01.jpg':'1.jpg';
+      place(stations,name,['第一张合影','戴上厨师帽','金佛山上的雨','写给初三的信','把山搬进教室','今天一起许愿','球进了！','班级合照与晚会现场'][i],
+        'album/'+pad(i+1)+'/'+image,()=>{guide.close(); hide(); album.openEvent(i,entry);},'station'+(i+1));
     });
   }
   function openGuide() {

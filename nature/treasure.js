@@ -1,5 +1,5 @@
 // Scene coordinates are in the mountain's world space. Story IDs follow the class selection sheet.
-window.createMountainTreasure = function ({T,scene,camera,canvas,app,ground,look,maps}) {
+window.createMountainTreasure = function ({T,scene,camera,canvas,app,ground,look,maps,geology}) {
   // [story, landmark, x, z, yaw, side, optional fixed ground height]
   const stops = [
     [1,"山前小径",0.4,48.8,0.46,-1],
@@ -16,18 +16,20 @@ window.createMountainTreasure = function ({T,scene,camera,canvas,app,ground,look
     [12,"临溪石岸",41.92,8.26,1.12,-1],
     [13,"山麓草地",-5.1,38.42,0.32,-1],
     [14,"西岭松下",-37.64,16.68,-1.32,-1],
-    [15,"东北坡",40.62,-15.38,1.68,-1],
+    [15,"东北坡",40.6,-14.33,1.68,-1],
     [16,"北面山谷",13.92,-38.42,2.53,-1],
     [17,"向阳坡",-7.05,17.3,-0.28,-1],
     [18,"林间空地",-31.08,-31.76,-1.55,-1],
-    [19,"半山石阶",1.8,13.05,0.19,-1],
+    [19,"半山石阶",1.781,13.197,0.19,-1,30.098],
     [20,"西岭石径",-30.26,27.56,0.06,-1],
     [21,"东侧山脊",14.6,4.8,1,1],
     [22,"西北岩壁",-15.74,-11.76,-1.78,-1],
     [23,"回望谷底",14.25,-3.25,0.6,1],
     [24,"峰顶铭志石",-1.8,4.95,0.31,-1,50.5],
     [25,"高山看台",-11.8,-4.8,-1.35,-1],
-    [26,"林间舞台",-19,32.6,0.41,-1]
+    [26,"林间舞台",-19,32.6,0.41,-1],
+    [27,"茶花坡",-19.6,20.8,0.55,-1],
+    [28,"山道小亭",18.3,20.75,-0.6,1]
   ];
   const stories = [
     null,
@@ -56,9 +58,12 @@ window.createMountainTreasure = function ({T,scene,camera,canvas,app,ground,look
     ["黄葛树","那棵树，后来修好了","树叶是一张张写了字的便利贴。听听讲解的同学怎么把断过的树枝接回去。"],
     ["小山峰","我们班的山从哪儿来","先是班徽里的一座山，后来大家真的爬上了金佛山。再看这枚班徽，你会想起哪一段路？"],
     ["篮球","28 号，场内场外","球场上，大家的目光追着篮球跑。到了场边，看看谁从旁边抱住了 28 号。"],
-    ["聚光灯","先只做手，先不做脚","教室里还拿着台词纸，排练厅里有人喊「先只做手」。到了球馆，脚步也跟上了音乐。"]
+    ["聚光灯","先只做手，先不做脚","教室里还拿着台词纸，排练厅里有人喊「先只做手」。到了球馆，脚步也跟上了音乐。"],
+    ["茶花","唐琬婷《茶花开了》","冬日晚会 · 唐琬婷独唱"],
+    ["双话筒","李沁诺与张博文妈妈《Count on Me》","冬日晚会 · 李沁诺与张博文妈妈合唱"]
   ];
   const photos = new Set([7,9,10,13,14,25]);
+  const winterFinds = new Set([27,28]);
   const pad = id=>String(id).padStart(2,'0');
   const q = id=>document.getElementById(id);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -92,7 +97,7 @@ window.createMountainTreasure = function ({T,scene,camera,canvas,app,ground,look
   const target=document.createElement('button');
   target.className='findTarget';target.hidden=true;target.type='button';app.append(target);
   target.onclick=()=>{ if(active>=0) reveal(stops[active][0]); };
-  let active=-1, hintTimer, currentMedia, restore;
+  let active=-1, hintTimer, currentMedia, restore, albumTrigger;
   function updateTarget(){
     if(active<0)return;
     const [id]=stops[active];
@@ -104,11 +109,17 @@ window.createMountainTreasure = function ({T,scene,camera,canvas,app,ground,look
     hint.textContent=text; hint.hidden=false;
     hintTimer=setTimeout(()=>hint.hidden=true,4400);
   }
-  function reveal(id){
-    if(dialog.open||app.dataset.albumEnabled!=='true'||(!found.has(id)&&stops[active]?.[0]!==id))return;
+  function openSeasonFind(id, trigger=document.activeElement){
+    if(winterFinds.has(id))reveal(id,trigger);
+  }
+  function reveal(id, trigger){
+    if(dialog.open||app.dataset.albumEnabled!=='true'||(!trigger&&!found.has(id)&&stops[active]?.[0]!==id))return;
+    if(!window.peakPack.ready){window.peakPack.show();return;}
     stopMedia();
     saved.hidden=true;
-    dialog.querySelector('button').setAttribute('aria-label',book.isOpen()?'回到彩蛋集':'回到松鼠身边');
+    albumTrigger=trigger;
+    const returnLabel=trigger?'回到冬日晚会':book.isOpen()?'回到彩蛋集':!scene&&winterFinds.has(id)?'回到彩蛋旁':'回到松鼠身边';
+    dialog.querySelector('button').setAttribute('aria-label',returnLabel);
     hint.hidden=true;
     const [name,title,caption]=stories[id],photo=photos.has(id);
     q('findTitle').textContent=title;
@@ -118,7 +129,10 @@ window.createMountainTreasure = function ({T,scene,camera,canvas,app,ground,look
     currentMedia=item;
     item.setAttribute('aria-label',title);
     if(photo)item.alt=title;
-    else {item.controls=true;item.playsInline=true;}
+    else {
+      item.controls=true;item.playsInline=true;
+      if(winterFinds.has(id))item.poster='album/finds/'+pad(id)+'-poster.jpg';
+    }
     item.dataset.story=id;
     item.addEventListener(photo?'load':'loadeddata',()=>{
       if(item===currentMedia)collect(id);
@@ -158,7 +172,12 @@ window.createMountainTreasure = function ({T,scene,camera,canvas,app,ground,look
     const r=dialog.getBoundingClientRect();
     if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dismiss();
   });
-  dialog.addEventListener('close',()=>{if(!dialog.open)stopMedia();});
+  dialog.addEventListener('close',()=>{
+    if(dialog.open)return;
+    stopMedia();
+    albumTrigger?.focus({preventScroll:true});
+    albumTrigger=null;
+  });
   const groups=[];
   const front=.12;
   const {cos,sin,PI}=Math;
@@ -182,7 +201,119 @@ window.createMountainTreasure = function ({T,scene,camera,canvas,app,ground,look
     ctx.fillStyle=fade;ctx.fillRect(0,0,96,96);
     const shadowMat=new T.MeshBasicMaterial({map:new T.CanvasTexture(shadeMap),transparent:true,depthWrite:false});
     const shadowGeo=new T.PlaneGeometry(1,1);
-    const stone=new T.MeshStandardMaterial({map:maps.rock,color:0x9bb7cf,flatShading:true,roughness:1});
+    const stone=geology.finish(new T.MeshStandardMaterial({color:0x928b7f,roughness:.94}),'crag');
+    function stump(root){
+      // One sawn trunk under both landing points of the jumping squirrel.
+      // Keep the interior of the cut level. Only the live edge rises above it.
+      let seed=141;
+      const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+      const surface=document.createElement('canvas');surface.width=surface.height=768;
+      const c=surface.getContext('2d'),data=c.createImageData(768,768);
+      for(let y=0;y<768;y++)for(let x=0;x<768;x++){
+        const dx=x-351,dy=y-412,a=Math.atan2(dy,dx);
+        const r=Math.hypot(dx,dy)*(1+.035*cos(a*5)+.011*cos(11*a)+.005*sin(17*a));
+        const phase=r*.54+sin(r*.093)*1.05+1.11*cos(r*.11+a*3)+.24*random();
+        const late=Math.pow(.5+.5*sin(phase),5),fine=sin(phase*3.99);
+        const tint=164+52*random()-64*late+9*fine+9*sin(a*6+r*.056)
+          -44*Math.exp(-r*.011)-Math.max(0,Math.hypot(x-384,y-384)-335)*1.45;
+        const j=4*(y*768+x);
+        data.data[j]=tint;data.data[j+1]=tint*.77;data.data[j+2]=tint*.54;data.data[j+3]=255;
+      }
+      c.putImageData(data,0,0);
+      for(let j=0;j<22;j++){
+        const a=2*PI*(j+random())/22,depth=92+random()**2*199;
+        let x=384+cos(a)*390,y=384+sin(a)*390;
+        for(let i=0;i<depth;i+=9){
+          const u=x-10*cos(a)+random()*4-2,v=y-10*sin(a)+random()*4-2;
+          c.beginPath();c.moveTo(x+1.3,y+1.2);c.lineTo(u+1.3,v+1.2);
+          c.lineWidth=5*(1-i/depth);c.strokeStyle='#f6e5be';c.stroke();
+          c.beginPath();c.moveTo(x,y);c.lineTo(u,v);
+          c.lineWidth=5.6*(1-i/depth);c.strokeStyle='#473426';c.stroke();
+          x=u;y=v;
+        }
+      }
+      const top=new T.CanvasTexture(surface);top.colorSpace='srgb';top.anisotropy=8;
+      const bark=new T.MeshStandardMaterial({map:maps.bark,normalMap:maps.barkN,
+        roughness:.97,side:T.DoubleSide,vertexColors:true});
+      bark.normalScale.set(1.12,1.12);
+      const cut=new T.MeshStandardMaterial({map:top,roughness:.91,bumpMap:top,bumpScale:.007,side:T.DoubleSide});
+      const n=256,points=[],uv=[],indices=[],pigments=[],cap=[0,-.001,.04],capUv=[.5,.5],faces=[];
+      const rim=[],grain=[];
+      for(let i=0;i<=n;i++){
+        const a=2*PI*i/n;
+        rim.push(1+.039*sin(5*a)+.028*cos(7*a)+.018*sin(19*a)+.019*random());
+        grain.push(random());
+      }
+      rim[n]=rim[0];grain[n]=grain[0];
+      // Extra rows put bends and splits into the silhouette of the bark.
+      const bands=[-2.65,-1.92,-1.62,-1.33,-1.12,-.902,-.731,-.576,-.429,-.304,-.185,-.086,-.024,.023,0];
+      for(let k=0;k<bands.length;k++){
+        const y=bands[k],base=Math.max(0,-y/2.65);
+        for(let j=0;j<=n;j++){
+          const a=2*PI*j/n,r=rim[j],height=Math.max(0,-y);
+          const groove=sin(29*a+1.63*sin(7*a+height)+.89*sin(5*height+13*a)+.36*cos(18*a+9*height));
+          const flake=.5+.5*sin(64*a+1.42*sin(19*a-2.3*height)+2.1*grain[j]+sin(height*3.2+7*a));
+          const split=Math.pow(Math.max(0,groove),7)*(.68+.32*sin(4*a+10*y));
+          const lift=(.024*flake-.039*split+.022*(grain[j]-.5));
+          const factor=k===14 ? .932 : k===13 ? .984 : 1+.27*base**1.59;
+          const spur=.126*base**1.33*sin(a*8+1.8);
+          const radius=(factor+spur)*r+lift;
+          const bend=a+.013*sin(4*a+1.6*height)+.008*sin(6*height+8*a);
+          const x=cos(bend)*radius*1.314,z=.04+sin(bend)*(radius-.186*base)*.708;
+          const h=k===14?0:y+(k>10 ? .017 : .04)*cos(a*19+.31*k)+.014*(grain[j]-.5);
+          points.push(x,h,z);uv.push(j/n*5+.0037*sin(y*6+8*a),1+y*.79);
+          const patina=.148*sin(15*a)-.077*cos(a*17-k*.11)+.116*grain[j];
+          const shade=(k===0 ? .42 : k===13 ? 1.09 : k===14 ? .36 : .75)
+            *Math.max(.17,.857+patina+.29*flake-.612*split);
+          // Moisture follows the rising inside edge of the stair.
+          const low=height-1.52+.44*cos(a)+.15*sin(9*a);
+          const moss=Math.max(0,Math.min(1,low*1.47+.36*flake+.25*sin(34*a)));
+          pigments.push(shade*(.828-.38*moss),shade*(1.057+.256*moss),shade*(1.214-.57*moss));
+          if(j>0&&k>0){
+            const i=k*(n+1)+j,p=i-n-1;
+            indices.push(p-1,i-1,i,p-1,i,p);
+          }
+          if(k===14){
+            cap.push(x,h,z);capUv.push(.5+.455*r*cos(a),.5-.455*r*sin(a));
+            if(j)faces.push(0,j+1,j);
+          }
+        }
+      }
+      // Overlapping papery scales lift from individual bark panels. Their
+      // feet share the exact vertices of the unwrapped trunk, including cuts.
+      for(let i=0;i<460;i++){
+        const j=Math.floor(random()*(n-4)),k=2+Math.floor(10*random());
+        const w=random()>.72 ? 2 : 1;
+        const row=3*(n+1);
+        const a=2*PI*(j+.5*w)/n;
+        const first=points.length/3;
+        const size=.005+.011*random(),tone=.39+.52*random();
+        const amber=random()>.47;
+        for(const [u,v,h,s] of [[.5,.71,1,1.2],[.16,.05,-.26,.44],[.02,.676,.45,.7],
+            [.172,.941,.88,1.42],[.678,.986,.9,1.47],[.99,.755,.59,1],[.84,.234,-.23,.58]]){
+          const x=.5+(u-.5)*(.8+.22*random()),y=v*(.68+.32*random());
+          const col=j+x*w,q=k*row+3*Math.floor(col),along=col-Math.floor(col);
+          const middle=q+(along>y?3:row),end=q+3+row;
+          const pos=l=>points[q+l]*(1-Math.max(along,y))+points[middle+l]*Math.abs(along-y)+points[end+l]*Math.min(along,y);
+          points.push(pos(0)+cos(a)*size*h,pos(1),pos(2)+sin(a)*size*h);
+          uv.push(col*5/n,1+pos(1)*.79);
+          const t=tone*s;
+          pigments.push(t*(amber?1.19:.87),t*1.05,t*(amber ? .927 : 1.36));
+        }
+        for(let l=0;l<6;l++)indices.push(first,first+l+1,first+(l+1)%6+1);
+      }
+      function add(name,vertices,tex,triangles,material,colors){
+        const geo=new T.BufferGeometry();
+        const attr=(a,n)=>new T.BufferAttribute(Float32Array.from(a),n);
+        geo.setAttribute('position',attr(vertices,3));geo.setAttribute('uv',attr(tex,2));
+        if(colors)geo.setAttribute('color',attr(colors,3));
+        geo.setIndex(triangles);geo.computeVertexNormals();
+        const part=new T.Mesh(geo,material);part.name=name;
+        part.receiveShadow=part.castShadow=true;root.add(part);
+      }
+      add('松木 · 裂皮与根张',points,uv,indices,bark,pigments);
+      add('半山 · 松木年轮',cap,capUv,faces,cut);
+    }
     // A small, level crown. Uneven lower rings extend into the steep slopes.
     function outcrop(id){
       const n=12,geo=new T.BufferGeometry(),points=[0,0,0],uv=[.5,.5],faces=[];
@@ -208,14 +339,40 @@ window.createMountainTreasure = function ({T,scene,camera,canvas,app,ground,look
       obj.rotation.x=-PI/2;obj.scale.set(1,.66,1);obj.position.set(x,y,z);
       parent.add(obj); return obj;
     };
+    // Extend a narrow granite shelf into the wall on steep or broken slopes.
+    // Its top sits above both landings, the base recedes under the upper lip.
+    const shelves={
+      4:{rise:.44,offset:.58}, 15:{rise:.45,offset:.58},
+      17:{}, 22:{}, 25:{rise:.476,lift:.48}
+    };
+    function shelf(root,id,x,y){
+      const geo=outcrop(id+27),pos=geo.getAttribute('position');
+      for(let i=0;i<pos.count;i++){
+        const t=Math.min(1,-pos.getY(i)/1.16);
+        pos.setXYZ(i,pos.getX(i)*(1.56-.81*t),pos.getY(i)*1.03,pos.getZ(i)*(.96-t*.32)-t*.37);
+      }
+      geo.computeVertexNormals();
+      const ledge=new T.Mesh(geo,stone);
+      ledge.position.set(x,y,front);ledge.receiveShadow=true;root.add(ledge);
+    }
     stops.forEach(([id,name,x,z,yaw,side,fixedY],index)=>{
       const root=new T.Group(); root.name='松鼠 · '+name;
       // The inscription stone at the summit is higher than the terrain grid.
       const y=fixedY??ground(x,z);
       const height=(u,v)=>fixedY===undefined?ground(x+cos(yaw)*u+sin(yaw)*v,z-sin(yaw)*u+cos(yaw)*v)-y:0;
       root.position.set(x,y,z);root.rotation.y=yaw;
+      // A close view of the trunk can exclude the glint above the squirrel.
+      // Keep the wood rooted, with the same pick area while the story is in view.
+      const targets=[root];
+      if(id===19){
+        const timber=new T.Group();
+        timber.name='半山石阶 · 松桩';
+        timber.position.copy(root.position);timber.rotation.y=yaw;
+        stump(timber);scene.add(timber);targets.push(timber);
+      }
       const item=makeItem(id),u=side*(.68+.055*(id%3));
-      const base=height(u,0)+(fixedY===undefined ? .15 : 0);
+      const footing=shelves[id];
+      const base=height(u,0)+(fixedY===undefined ? (footing?.rise??.15) : 0);
       if(fixedY===undefined){
         const rock=new T.Mesh(outcrop(id),stone);
         rock.position.set(u,base,0);rock.rotation.y=id*2.4;rock.receiveShadow=true;
@@ -227,14 +384,18 @@ window.createMountainTreasure = function ({T,scene,camera,canvas,app,ground,look
       const pet=makeSquirrel(index%6);
       pet.root.scale.setScalar(.76);root.add(pet.root);
       const shadow=shade(root,0,0,front);
-      const start=-.71*side-.33,end=start+.66;
-      const leftY=height(start,front),rightY=height(end,front);
+      const start=-(footing?.offset??.71)*side-.33,end=start+.66;
+      let leftY=height(start,front),rightY=height(end,front);
+      if(footing){
+        leftY=rightY=Math.max(leftY,rightY)+(footing.lift??.082);
+        shelf(root,id,start+.33,leftY);
+      }
       const focus=y+(.5*leftY+.5*rightY+base)/2+.47;
       root.visible=false;scene.add(root);
       const glow=new T.Mesh(shadowGeo,glowMat);
       glow.position.set(x,y+Math.max(leftY,rightY,base)+1.24,z);
       glow.visible=false;scene.add(glow);
-      groups.push({id,glow,root,item,pet,shadow,start,leftY,rightY,focus,phase:index*1.73});
+      groups.push({id,glow,root,targets,item,pet,shadow,start,leftY,rightY,focus,phase:index*1.73});
     });
   }
   // Two landings, with a short anticipation and a longer pause at each end.
@@ -259,6 +420,30 @@ window.createMountainTreasure = function ({T,scene,camera,canvas,app,ground,look
   if(scene)build();
   // Only a hit in the landscape (or a nearby glint on the fallback map)
   // may approach a clearing. Opening the collection never moves the camera.
+  // Yaw offsets turn the camera only. Keep the jump, the prop, its shadow
+  // and the saved story index in their original local coordinate system.
+  // The final flag asks the forest to part only along a congested sightline.
+  const clearings={
+    2:[0,0.41,6.35,true],
+    4:[0.876,0.324,9.214,false],
+    5:[-0.14,0.41,10.8,true],
+    7:[0,0.34,14,true],
+    8:[0.15,0.38,11.762,true],
+    10:[0,0.34,14,true],
+    11:[-0.21,0.384,11.481,true],
+    13:[0,0.43,9.35,true],
+    14:[0.26,0.33,8.7,true],
+    15:[-0.581,0.287,12.66,false],
+    16:[0.1,0.381,11.28,true],
+    17:[0,0.38,12.65,true],
+    18:[-0.14,0.428,8.5,true],
+    20:[0.049,0.32,11.44,true],
+    21:[0,0.381,10.3,true],
+    25:[0.083,0.424,10.16,false],
+    26:[-0.22,0.283,8.62,true],
+    27:[0,0.35,10,true],
+    28:[0,0.35,10,true]
+  };
   function approach(i){
     if(active>=0||!stops[i])return;
     active=i;app.dataset.hunting='true';
@@ -266,10 +451,13 @@ window.createMountainTreasure = function ({T,scene,camera,canvas,app,ground,look
     updateTarget();
     if(scene){
       const [,,x,z,yaw]=stops[i],g=groups[i];
-      g.pivot={x,y:g.focus,z,frame:4.6*Math.max(3.16,3.55/camera.aspect),reach:17,trail:true};
-      restore=look(g.pivot,yaw,.34);
+      const [turn,pitch,reach,clearing]=clearings[g.id]||[0,.34,17,false];
+      const span=clearings[g.id]?2.84:3.16;
+      g.pivot={x,y:g.focus,z,span,frame:4.6*Math.max(span,3.55/camera.aspect),reach,trail:true,clearing};
+      restore=look(g.pivot,yaw+turn,pitch);
     }else showStill();
-    say('点松鼠身边的物件，打开一段回忆');
+    const [id]=stops[i];
+    say(!scene&&winterFinds.has(id)?'点'+stories[id][0]+'，打开一段回忆':'点松鼠身边的物件，打开一段回忆');
   }
   function leave(){
     active=-1;delete app.dataset.hunting;
@@ -304,7 +492,10 @@ window.createMountainTreasure = function ({T,scene,camera,canvas,app,ground,look
     if(!e.buttons)canvas.classList.toggle('overFind',!!(nearby(e.clientX,e.clientY)||glintAt(e.clientX,e.clientY)));
   });
   function frame(dt,pivot,flying,map){
-    if(active>=0&&(map||pivot!==groups[active].pivot))leave();
+    // The world map temporarily covers the same view. Only a new destination
+    // ends the approach and releases the saved return camera.
+    if(active>=0&&pivot!==groups[active].pivot)leave();
+    if(active>=0&&back.hidden!==map)back.hidden=map;
     if(!reduced.matches)time+=dt;
     const w=canvas.clientWidth,h=canvas.clientHeight;
     const focal=h/(2*Math.tan(camera.fov*PI/360));
@@ -329,17 +520,21 @@ window.createMountainTreasure = function ({T,scene,camera,canvas,app,ground,look
       g.glow.quaternion.copy(camera.quaternion);
       g.glow.visible=true;
     }
+    if(map){
+      target.hidden=hint.hidden=true;spot=null;
+      return;
+    }
     if(active<0){
       // Keep the detailed fur and limb animations for the two nearest views.
       visible.sort((a,b)=>a.score-b.score);
       for(let i=0;i<Math.min(2,visible.length);i++){
         const g=visible[i];
-        if(g.span<42){g.root.visible=true;move(g,time);}
+        if(g.span<42){g.pet.detail(g.span<10);g.root.visible=true;move(g,time);}
       }
       return;
     }
-    const g=groups[active];g.root.visible=true;move(g,time);
-    g.pivot.frame=4.6*Math.max(3.16,3.55/camera.aspect);
+    const g=groups[active];g.pet.detail(true);g.root.visible=true;move(g,time);
+    g.pivot.frame=4.6*Math.max(g.pivot.span,3.55/camera.aspect);
     point.copy(g.item.root.position);point.y+=.36;
     g.root.localToWorld(point);
     const dist=point.distanceTo(camera.position);
@@ -358,7 +553,7 @@ window.createMountainTreasure = function ({T,scene,camera,canvas,app,ground,look
       let chosen=null,distance=limit+.03;
       for(const g of visible){
         if(!g.root.visible)continue;
-        const h=ray.intersectObject(g.root,true).find(h=>h.object.material?.depthWrite!==false);
+        const h=ray.intersectObjects(g.targets,true).find(h=>h.object.material?.depthWrite!==false);
         if(h&&h.distance<distance){chosen=g;distance=h.distance;}
       }
       if(!chosen)return false;
@@ -367,7 +562,7 @@ window.createMountainTreasure = function ({T,scene,camera,canvas,app,ground,look
     // A tap near a thin handle still counts. Drags stay with the mountain.
     const g=groups[active];
     if(nearby(x,y)&&spot.dist<limit+.60){reveal(g.id);return true;}
-    const h=ray.intersectObject(g.root,true).find(h=>h.object.material?.depthWrite!==false);
+    const h=ray.intersectObjects(g.targets,true).find(h=>h.object.material?.depthWrite!==false);
     if(!h||h.distance>limit+.03||target.hidden)return false;
     for(let node=h.object;node;node=node.parent){
       if(node===g.item.root){reveal(g.id);return true;}
@@ -392,14 +587,25 @@ window.createMountainTreasure = function ({T,scene,camera,canvas,app,ground,look
       document.head.append(script);
     }
     still.hidden=false;
-    if(!window.peakClearings)return;
     const [id,name]=stops[active];
+    const img=still.querySelector('div img'),haze=still.querySelector('.haze');
+    const winter=winterFinds.has(id);
+    still.classList.toggle('winterClearing',winter);
+    if(winter){
+      img.alt=name;
+      img.src=haze.src='nature/still.webp';
+      target.innerHTML=window.drawFindIcon(id);
+      target.style.left='50%';target.style.top='50%';target.style.width='clamp(64px,22vmin,130px)';
+      target.hidden=false;
+      return;
+    }
+    target.replaceChildren();
+    if(!window.peakClearings)return;
     const [[cx,cy,size],picture]=window.peakClearings[id-1];
-    const img=still.querySelector('div img');
     img.alt=name+'的松鼠和'+stories[id][0]; img.src='data:image/webp;base64,'+picture;
-    still.querySelector('.haze').src=img.src;
+    haze.src=img.src;
     target.style.left=cx/1120*100+'%';target.style.top=cy/700*100+'%';
     target.style.width=size/1120*100+'%';target.hidden=false;
   }
-  return {frame,pick,isOpen:()=>dialog.open||book.isOpen()};
+  return {frame,pick,openSeasonFind,isOpen:()=>dialog.open||book.isOpen()};
 };

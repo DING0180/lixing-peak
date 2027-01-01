@@ -4,7 +4,7 @@ window.createMeadowDetail = function({THREE, model, forest, maps=forest.maps, gr
   const {Group, Mesh, BufferGeometry, BufferAttribute, MeshStandardMaterial,
     MeshLambertMaterial, DoubleSide, Vector3: V, Color} = THREE;
   const {sin,cos,sqrt,PI,abs,pow} = Math, TAU=PI*2;
-  const view=[50.8,.897,27.36,PI/2,.41,.87,1.133];
+  const view=[50.8,.894,27.36,1.583,.405,1.084,1.309];
   const root=new Group();
   root.name='东溪东岸 · 成长之林';
   root.rotation.y=view[3];

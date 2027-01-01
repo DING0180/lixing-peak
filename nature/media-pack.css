@@ -1,0 +1,65 @@
+#experience [hidden]#packEntry,
+#experience:not([data-media=ready]) :is(#openAlbum,#findSquirrel),
+#experience:is([data-hunting],[data-view=map]) #packEntry,
+#experience[data-media=ready][data-story] #packEntry,
+#packPanel button[hidden] {display:none}
+#experience[data-media=ready] {--hall-still:url("hall-wide.jpg")}
+#packEntry {
+  pointer-events:auto;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:41px;
+  padding:0 16px;
+  margin-top:16px;
+  border:1px solid #fff1ca;
+  background:linear-gradient(160deg,#ffeabd,#ffda8c);
+  color:#143445;
+  border-radius:25px;
+  box-shadow:0 4px 18px #00253340;
+}
+#packEntry span {font-size:14px;line-height:1.2;letter-spacing:.045em;font-weight:700;color:inherit;text-shadow:none}
+#packEntry svg,#packPanel svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:none}
+#packEntry:hover {background:#fff1cd}
+#experience[data-media=ready] #packEntry {
+  min-height:29px; margin-top:10px; border-color:#eaf3df61; padding:0 11px;
+  background:#102e3fcf;color:#fff2ce;
+}
+#experience[data-media=ready] #packEntry span {font-size:12px;font-weight:500}
+#experience[data-media=ready] #packEntry svg {width:14px;height:14px;color:#a1e1b4}
+#experience[data-media=ready] #trailEntry {margin-top:7px}
+#packPanel {
+  box-sizing:border-box;width:min(404px,calc(100vw - 32px));margin:auto;max-height:calc(100dvh - 32px);
+  overflow:auto;color:#17384a;background:#fffaf0;border:1px solid #f4e6c8;
+  border-radius:20px;padding:30px;text-align:left;box-shadow:0 18px 60px #031f3645;
+}
+#packPanel::backdrop {background:#051f3070;backdrop-filter:blur(5px)}
+#packPanel .packClose {position:absolute;right:13px;top:13px;width:36px;height:36px;color:#385461;box-shadow:none}
+#packPanel .packClose:hover {background:#163e5310}
+#packPanel .packLabel {display:block;color:#87632b;font-weight:600;font-size:12px;letter-spacing:.12em}
+#packPanel h2 {margin:10px 0;font:700 26px/1.4 "Songti SC","SimSun",serif;letter-spacing:.035em}
+#packPanel p {margin:0;font-size:14px;line-height:1.8;letter-spacing:.015em}
+#packPanel .packMeter {margin:23px 0 12px}
+#packPanel .packMeter div {display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#packStage {font-size:14px}
+#packBytes {color:#52686a;font:500 13px/1.3 system-ui;font-variant-numeric:tabular-nums}
+#packProgress {display:block;margin:10px 0 0;width:100%;height:7px;appearance:none;background:#e1e6dd;border:0;border-radius:9px;overflow:hidden}
+#packProgress::-webkit-progress-bar {background:#e1e6dd}
+#packProgress::-webkit-progress-value {background:#226959;border-radius:9px}
+#packProgress::-moz-progress-bar {background:#226959}
+#packPanel #packInfo {color:#526368;font-size:13px;overflow-wrap:anywhere}
+#experience[data-media=error] #packInfo {color:#a23d24}
+#packPanel .packActions {display:flex;align-items:center;gap:10px;margin-top:22px}
+#packPanel .packActions button {font-weight:600;font-size:14px;min-height:43px;box-shadow:none}
+#packPanel #packAction {background:#143e50;color:#fff6da;border-radius:24px;flex:1}
+#packPanel #packAction:hover {background:#205368}
+#packPanel #packAction:disabled {opacity:.7}
+#packPanel #packClear {color:#85452a;padding:0 10px}
+#packPanel button:focus-visible,#packEntry:focus-visible {outline:3px solid #c78022;outline-offset:3px}
+@media(max-width:680px),(max-height:530px) {
+  #packEntry {min-height:35px;gap:5px;padding:0 11px;margin-top:10px}
+  #packEntry span {font-size:12px}
+  #packEntry svg {width:16px;height:16px}
+  #packPanel {padding:23px}
+  #experience[data-media=ready] #packEntry {min-height:26px;margin-top:6px}
+}

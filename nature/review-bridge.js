@@ -5,7 +5,7 @@
   if(!data?.items?.length) return;
   const {items,students}=data, byId=new Map(items.map(m=>[m.id,m]));
   // The desktop preview serves /api/review. Static Pages and offline files use browser storage.
-  const local=location.protocol==='file:' || location.hostname.endsWith('.github.io');
+  const local=location.protocol==='file:' || location.hostname.endsWith('.github.io') || !!window.peakMediaVersion?.bundled;
   const key='ig15.review.autumn2026.v1';
   const read=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}};
   const valid=s=>!!s&&Number.isSafeInteger(s.revision)&&s.entries&&typeof s.entries==='object';

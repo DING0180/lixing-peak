@@ -413,7 +413,7 @@ window.createGrowthJournal = function({app, portraits, byKey, camera, focusTree,
   };
   q('trailLeaves').insertAdjacentHTML('afterend','<div id="groveTools" hidden><button type="button" id="groveQueue" hidden></button><button type="button" id="groveMatch">配对姓名 <span id="groveCount"></span></button><button type="button" id="groveManage">'+plus+'整理成长照</button><button type="button" id="groveSingles" hidden></button><span id="groveHint"></span></div>');
   q('groveSingles').insertAdjacentHTML('beforebegin','<button id="groveCast" type="button">补齐个人照</button>');
-  if(window.ForestReview)q('groveCast').insertAdjacentHTML('afterend','<a id="groveReview" href="review.html">确认班群影像</a>');
+  if(window.ForestReview&&!window.peakMediaVersion?.bundled)q('groveCast').insertAdjacentHTML('afterend','<a id="groveReview" href="review.html">确认班群影像</a>');
   app.insertAdjacentHTML('beforeend',`
     <dialog id="treeBook" class="growthUI" aria-labelledby="gbTitle">
       <header class="ghead"><div class="gbrand">${leaf}<div><small>砺行班　/　成长之林</small><a id="gbReturn" href="review.html" hidden>← 回到影像确认</a><h2 id="gbTitle"></h2></div></div>

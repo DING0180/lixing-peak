@@ -200,7 +200,21 @@
     shape(silver,'M5 18H10V31H38V18H43V32Q43 36 39 36H9Q5 36 5 32Z') +
     tilt(-9,shape(navy,'M14 9L16 3H32L34 9L40 12V25L34 27L32 33H16L14 27L8 25V12Z') +
       dot(gold,24,18,13) + dot(yellow,24,18,10,wood) + dot(paper,24,18,7,'none') +
-      line('M16 15Q17 11 21 10',white,2.6)) + dot(gold,6,21,3) + dot(gold,42,15,3)
+      line('M16 15Q17 11 21 10',white,2.6)) + dot(gold,6,21,3) + dot(gold,42,15,3),
+
+    // 27 · Camellia
+    line('M24 42q-3-8 0-19','#48824d',3) +
+    shape(leaf,'M23 40Q12 42 6 32Q19 29 23 40ZM24 40Q31 30 43 32Q40 42 24 40Z') +
+    line('M12 35l9 4m16-4-10 4','#d4eb98',1.3) +
+    repeat(7,j=>tilt(j*360/7,`<path fill="#cf395b" stroke="#a9294b" stroke-width="1.2" d="M24 23C12 19 15 3 24 3C33 3 36 19 24 23Z"/>`,24,22)) +
+    repeat(6,j=>tilt(12+j*60,`<path fill="#fa8099" stroke="#c53658" stroke-width="1.1" d="M24 23C16 20 18 9 24 9C30 9 32 20 24 23Z"/>`,24,22)) +
+    dot('#f6b74c',24,22,4.8,'#b64b42') + repeat(6,j=>tilt(j*60,dot(paper,24,19,1.1,'none'),24,22)),
+
+    // 28 · Two microphones
+    [[15,-24,'#77385d','#ffb5c5'],[34,24,navy,sky]].map(([x,angle,body,band])=>
+      tilt(angle,shape(body,`M${x-5} 17h10l-1 21q-4 4-8 0Z`) +
+        dot(silver,x,13,7) + line(`M${x-5} 12h10M${x} 7q-5 6 0 12`,'#698793',1.3) +
+        box(band,x-6,17,12,5,2) + dot(band,x,27,1.6,'none'),x,24)).join('')
   ];
 
   window.drawFindIcon = id => Number.isInteger(id) && icons[id]

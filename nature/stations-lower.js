@@ -242,11 +242,6 @@ window.refineLowerStations = function({model, THREE:T, forest, kit}) {
     for(const x of [-1.97,1.15])box(beam,x,.424,-.07,.101,.839,1.081,wood);
     for(const x of [-.676,.296])box(0x4f4742,x,.344,.575,.091,.61,.075,stone);
     box(0x534b43,-.19,.705,.575,1.064,.126,.075,stone);
-    for(let i=0;i<4;i++) {
-      const x=-.477+i*.187;
-      rod(umber,[x,.137,.51],[x+.048,.135,.749],.074,.07,wood,7);
-      rod(0xcb8848,[x+.048,.135,.749],[x+.048,.135,.756],.054,.053,wood,7);
-    }
     rod(brass,[-.2,1.47,0],[-.2,1.498,0],.544,.553,metal,24);
     rod(oak,[.072,1.62,-.13],[.567,2.164,-.24],.033,.027,wood);
     ball(0x9aa6a2,.061,1.615,-.122,.122,.063,.104,metal);

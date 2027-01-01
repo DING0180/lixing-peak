@@ -27,7 +27,7 @@ window.createRedSquirrel = function createRedSquirrel(T) {
   }
 
   function part(origin,draw){
-    const positions=[],normals=[],colours=[],indices=[];
+    const positions=[],normals=[],colours=[],indices=[],strands=[];
     function vertex(p,n,c){
       const i=positions.length/3;
       positions.push(p[0]-origin[0],p[1]-origin[1],p[2]-origin[2]);
@@ -48,7 +48,7 @@ window.createRedSquirrel = function createRedSquirrel(T) {
       vertex(plus(base,axis,width),n,root);
       vertex(tip,unit(plus(n,bent,.15)),light);
       // Explicit winding on both sides preserves lighting at grazing angles.
-      indices.push(k,k+1,k+2,k,k+2,k+1);
+      strands.push(k,k+1,k+2,k,k+2,k+1);
     }
     function skin(rows,sectors,shape,paint,groom){
       const grid=[];
@@ -117,8 +117,17 @@ window.createRedSquirrel = function createRedSquirrel(T) {
     for(const [name,values] of [['position',positions],['normal',normals],['color',colours]]){
       g.setAttribute(name,new BufferAttribute(new Float32Array(values),3));
     }
-    g.setIndex(indices);g.computeBoundingSphere();
-    return {g,origin};
+    g.setIndex(indices.concat(strands));g.computeBoundingSphere();
+    // In a wide shot an individual hair is smaller than a pixel. Share the
+    // same skin and joints and keep a scattering of guard hairs at the rim.
+    let distant=g;
+    if(strands.length>1500){
+      distant=new BufferGeometry();
+      for(const key of Object.keys(g.attributes))distant.setAttribute(key,g.attributes[key]);
+      for(let i=0;i<strands.length;i+=6*13)indices.push(...strands.slice(i,i+6));
+      distant.setIndex(indices);distant.boundingSphere=g.boundingSphere;
+    }
+    return {g,distant,origin};
   }
 
   const pieces={};
@@ -290,11 +299,12 @@ window.createRedSquirrel = function createRedSquirrel(T) {
   const glints=new T.MeshBasicMaterial({vertexColors:true,toneMapped:false});
   return function buildSquirrel(variant=0){
     const id=Math.abs(Math.trunc(variant))%6;
-    const root=new Group(),pivot=new Group();
+    const root=new Group(),pivot=new Group(),coatsByDistance=[];
     root.name='赤松鼠';root.add(pivot);
     function attach(name,parent,base,material=coats[id%3]){
       const p=pieces[name],o=base?pieces[base].origin:[0,0,0];
       const mesh=new Mesh(p.g,material);
+      if(p.g!==p.distant)coatsByDistance.push([mesh,p]);
       mesh.name='松鼠 · '+name;mesh.receiveShadow=true;
       mesh.position.set(...plus(p.origin,o,-1));
       parent.add(mesh);return mesh;
@@ -331,6 +341,9 @@ window.createRedSquirrel = function createRedSquirrel(T) {
       const blink=(time+.27)%(3.32+.11*id);
       eyes.scale.y=still ? 1 : 1-.935*max(0,1-Math.abs(blink-.115)/.089);
     }
-    pose();return {root,pose};
+    function detail(close){
+      for(const [mesh,p] of coatsByDistance)mesh.geometry=close?p.g:p.distant;
+    }
+    pose();return {root,pose,detail};
   };
 };

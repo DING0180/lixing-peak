@@ -62,6 +62,11 @@ window.createNameMatcher=function(app,notify,backToGrove){
     }catch{stored=false;}
   }
   read();
+  function publishCreekNames(){
+    window.peakCreekNames=data.slice();
+    window.dispatchEvent(new Event('creek-names'));
+  }
+  publishCreekNames();
   const matched=()=>data.filter(Boolean).length;
   const info=msg=>{el('Status').textContent=(stored?'':'无法自动保存，请导出配对表。')+msg;};
   const change=(next,idx,msg)=>{
@@ -72,7 +77,7 @@ window.createNameMatcher=function(app,notify,backToGrove){
   function save(){
     try{localStorage.setItem(key,JSON.stringify(data));stored=true;}
     catch{stored=false;}
-    notify();
+    publishCreekNames();notify();
   }
   function blank(start=current+1){
     for(let i=0;i<count;i++)if(!data[(i+start)%count])return (i+start)%count;
@@ -225,7 +230,7 @@ window.createNameMatcher=function(app,notify,backToGrove){
   });
   window.addEventListener('storage',e=>{
     if(e.key!==key)return;
-    history=[];read();if(dialog.open)show(current);notify();
+    history=[];read();if(dialog.open)show(current);publishCreekNames();notify();
   });
   return {open,isOpen:()=>dialog.open,name:i=>data[i],count:matched};
 };
